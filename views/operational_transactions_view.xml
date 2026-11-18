@@ -1,0 +1,201 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Sale Order Inherit -->
+    <record id="view_order_form_inherit_enterprisepulse" model="ir.ui.view">
+        <field name="name">sale.order.form.inherit.enterprisepulse</field>
+        <field name="model">sale.order</field>
+        <field name="inherit_id" ref="sale.view_order_form"/>
+        <field name="arch" type="xml">
+            <!-- Add line-level canonical fields to order_line list -->
+            <xpath expr="//field[@name='order_line']/list/field[@name='price_tax']" position="before">
+                <field name="revenue" optional="show"/>
+                <field name="cost_amount" optional="hide"/>
+                <field name="profit" optional="show"/>
+                <field name="profit_margin" optional="show" widget="percentage"/>
+                <field name="discount_amount" optional="hide"/>
+                <field name="location_id" optional="hide"/>
+            </xpath>
+
+            <!-- Dedicated Enterprise Pulse Data Context Tab -->
+            <xpath expr="//notebook" position="inside">
+                <page string="Enterprise Pulse Data Context" name="enterprise_pulse_context">
+                    <group>
+                        <group string="Canonical Features">
+                            <field name="location_id"/>
+                            <field name="order_status"/>
+                            <field name="payment_status"/>
+                            <field name="sales_channel"/>
+                            <field name="discount_amount"/>
+                            <field name="delivery_amount"/>
+                            <field name="is_anonymous"/>
+                        </group>
+                        <group string="Source Provenance &amp; Audit">
+                            <field name="source_dataset_id"/>
+                            <field name="source_record_id"/>
+                            <field name="is_active"/>
+                            <field name="create_date" readonly="1"/>
+                            <field name="write_date" readonly="1"/>
+                        </group>
+                    </group>
+                </page>
+            </xpath>
+        </field>
+    </record>
+
+    <!-- Purchase Order Inherit -->
+    <record id="purchase_order_form_inherit_enterprisepulse" model="ir.ui.view">
+        <field name="name">purchase.order.form.inherit.enterprisepulse</field>
+        <field name="model">purchase.order</field>
+        <field name="inherit_id" ref="purchase.purchase_order_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//notebook" position="inside">
+                <page string="Enterprise Pulse Data Context" name="enterprise_pulse_context">
+                    <group>
+                        <group string="Canonical Features">
+                            <field name="location_id"/>
+                            <field name="actual_receipt_date"/>
+                            <field name="purchase_status"/>
+                            <field name="expected_receipt_date"/>
+                        </group>
+                        <group string="Source Provenance &amp; Audit">
+                            <field name="source_dataset_id"/>
+                            <field name="source_record_id"/>
+                            <field name="is_active"/>
+                            <field name="create_date" readonly="1"/>
+                            <field name="write_date" readonly="1"/>
+                        </group>
+                    </group>
+                </page>
+            </xpath>
+        </field>
+    </record>
+
+    <!-- Stock Picking Inherit (Shipments & Deliveries) -->
+    <record id="view_picking_form_inherit_enterprisepulse" model="ir.ui.view">
+        <field name="name">stock.picking.form.inherit.enterprisepulse</field>
+        <field name="model">stock.picking</field>
+        <field name="inherit_id" ref="stock.view_picking_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//notebook" position="inside">
+                <page string="Enterprise Pulse Data Context" name="enterprise_pulse_context">
+                    <group>
+                        <group string="Canonical Features">
+                            <field name="shipment_number"/>
+                            <field name="shipping_mode"/>
+                            <field name="shipping_date"/>
+                            <field name="expected_delivery_date"/>
+                            <field name="actual_delivery_date"/>
+                            <field name="days_for_shipment_scheduled"/>
+                            <field name="days_for_shipping_real"/>
+                            <field name="delivery_status"/>
+                            <field name="carrier_name"/>
+                            <field name="tracking_number"/>
+                            <field name="quantity_received"/>
+                        </group>
+                        <group string="Source Provenance &amp; Audit">
+                            <field name="source_dataset_id"/>
+                            <field name="source_record_id"/>
+                            <field name="is_active"/>
+                            <field name="create_date" readonly="1"/>
+                            <field name="write_date" readonly="1"/>
+                        </group>
+                    </group>
+                    <group string="Delivery Notes">
+                        <field name="delivery_notes" nolabel="1"/>
+                    </group>
+                </page>
+            </xpath>
+        </field>
+    </record>
+
+    <!-- Stock Move Inherit -->
+    <record id="view_move_form_inherit_enterprisepulse" model="ir.ui.view">
+        <field name="name">stock.move.form.inherit.enterprisepulse</field>
+        <field name="model">stock.move</field>
+        <field name="inherit_id" ref="stock.view_move_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//sheet" position="inside">
+                <notebook>
+                    <page string="Enterprise Pulse Data Context" name="enterprise_pulse_context">
+                        <group>
+                            <group string="Canonical Features">
+                                <field name="movement_type"/>
+                            </group>
+                            <group string="Source Provenance &amp; Audit">
+                                <field name="source_dataset_id"/>
+                                <field name="source_record_id"/>
+                                <field name="is_active"/>
+                                <field name="create_date" readonly="1"/>
+                                <field name="write_date" readonly="1"/>
+                            </group>
+                        </group>
+                    </page>
+                </notebook>
+            </xpath>
+        </field>
+    </record>
+
+    <!-- Product Supplier Info Form & Tree -->
+    <record id="view_product_supplier_info_tree" model="ir.ui.view">
+        <field name="name">product.supplier.info.list</field>
+        <field name="model">product.supplier.info</field>
+        <field name="arch" type="xml">
+            <list string="Product Supplier Information">
+                <field name="product_id"/>
+                <field name="supplier_id"/>
+                <field name="company_id"/>
+                <field name="supplier_product_code"/>
+                <field name="lead_time_days"/>
+                <field name="unit_cost"/>
+                <field name="minimum_order_quantity"/>
+                <field name="is_preferred"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_product_supplier_info_form" model="ir.ui.view">
+        <field name="name">product.supplier.info.form</field>
+        <field name="model">product.supplier.info</field>
+        <field name="arch" type="xml">
+            <form string="Product Supplier Information">
+                <sheet>
+                    <group>
+                        <group string="Core Supplier Relation">
+                            <field name="product_id"/>
+                            <field name="supplier_id"/>
+                            <field name="company_id"/>
+                            <field name="supplier_product_code"/>
+                        </group>
+                        <group string="Procurement Terms">
+                            <field name="lead_time_days"/>
+                            <field name="unit_cost"/>
+                            <field name="minimum_order_quantity"/>
+                            <field name="order_multiple"/>
+                            <field name="is_preferred"/>
+                            <field name="valid_from"/>
+                            <field name="valid_to"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Enterprise Pulse Data Context" name="enterprise_pulse_context">
+                            <group>
+                                <field name="source_dataset_id"/>
+                                <field name="source_record_id"/>
+                                <field name="is_active"/>
+                                <field name="create_date" readonly="1"/>
+                                <field name="write_date" readonly="1"/>
+                            </group>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_product_supplier_info" model="ir.actions.act_window">
+        <field name="name">Product Suppliers</field>
+        <field name="res_model">product.supplier.info</field>
+        <field name="view_mode">list,form</field>
+    </record>
+</odoo>
+

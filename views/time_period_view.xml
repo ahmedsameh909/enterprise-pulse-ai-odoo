@@ -49,6 +49,17 @@
                             <field name="week_of_year"/>
                         </group>
                     </group>
+                    <notebook>
+                        <page string="Enterprise Pulse Data Context" name="enterprise_pulse_context">
+                            <group>
+                                <field name="source_dataset_id"/>
+                                <field name="source_record_id"/>
+                                <field name="is_active"/>
+                                <field name="create_date" readonly="1"/>
+                                <field name="write_date" readonly="1"/>
+                            </group>
+                        </page>
+                    </notebook>
                 </sheet>
             </form>
         </field>

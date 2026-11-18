@@ -1,4 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
 <odoo>
+    <!-- Product Template Inherit -->
     <record id="product_template_form_inherit_enterprisepulse" model="ir.ui.view">
         <field name="name">product.template.form.inherit.enterprisepulse</field>
         <field name="model">product.template</field>
@@ -7,10 +9,49 @@
             <xpath expr="//notebook" position="inside">
                 <page string="Enterprise Pulse Data Context" name="enterprise_pulse_context">
                     <group>
-                        <field name="source_dataset_id"/>
-                        <field name="source_record_id"/>
-                        <field name="create_date" readonly="1"/>
-                        <field name="write_date" readonly="1"/>
+                        <group string="Canonical Features">
+                            <field name="department_id"/>
+                            <field name="source_product_code"/>
+                            <field name="shelf_life_days"/>
+                            <field name="unit_cost"/>
+                            <field name="unit_price"/>
+                        </group>
+                        <group string="Source Provenance &amp; Audit">
+                            <field name="source_dataset_id"/>
+                            <field name="source_record_id"/>
+                            <field name="is_active"/>
+                            <field name="create_date" readonly="1"/>
+                            <field name="write_date" readonly="1"/>
+                        </group>
+                    </group>
+                </page>
+            </xpath>
+        </field>
+    </record>
+
+    <!-- Product Product Variant Inherit -->
+    <record id="product_product_form_inherit_enterprisepulse" model="ir.ui.view">
+        <field name="name">product.product.form.inherit.enterprisepulse</field>
+        <field name="model">product.product</field>
+        <field name="inherit_id" ref="product.product_normal_form_view"/>
+        <field name="arch" type="xml">
+            <xpath expr="//notebook" position="inside">
+                <page string="Enterprise Pulse Data Context" name="enterprise_pulse_context">
+                    <group>
+                        <group string="Canonical Features">
+                            <field name="department_id"/>
+                            <field name="source_product_code"/>
+                            <field name="shelf_life_days"/>
+                            <field name="unit_cost"/>
+                            <field name="unit_price"/>
+                        </group>
+                        <group string="Source Provenance &amp; Audit">
+                            <field name="source_dataset_id"/>
+                            <field name="source_record_id"/>
+                            <field name="is_active"/>
+                            <field name="create_date" readonly="1"/>
+                            <field name="write_date" readonly="1"/>
+                        </group>
                     </group>
                 </page>
             </xpath>

@@ -5,28 +5,26 @@
         <field name="model">product.category</field>
         <field name="inherit_id" ref="product.product_category_form_view"/>
         <field name="arch" type="xml">
-            <xpath expr="//field[@name='parent_id']" position="after">
-                <field name="description" placeholder="Category description..."/>
-                <field name="source_category_code"/>
-            </xpath>
-
             <xpath expr="//sheet" position="inside">
                 <notebook>
-                    <page string="EnterprisePulse AI Data Context" name="ai_data_context">
+                    <page string="Enterprise Pulse Data Context" name="enterprise_pulse_context">
                         <group>
-                            <group string="Source Provenance">
+                            <group string="Canonical Features">
+                                <field name="company_id"/>
+                                <field name="level"/>
+                                <field name="source_category_code"/>
+                            </group>
+                            <group string="Source Provenance &amp; Audit">
                                 <field name="source_dataset_id"/>
                                 <field name="source_record_id"/>
-                            </group>
-                            <group string="Time Information">
-                                <field name="create_date" string="Created At" readonly="1"/>
-                                <field name="write_date" string="Updated At" readonly="1"/>
+                                <field name="is_active"/>
+                                <field name="create_date" readonly="1"/>
+                                <field name="write_date" readonly="1"/>
                             </group>
                         </group>
                     </page>
                 </notebook>
             </xpath>
-
         </field>
     </record>
 </odoo>

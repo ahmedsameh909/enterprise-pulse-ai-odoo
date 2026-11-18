@@ -1,16 +1,23 @@
-from odoo import api, fields, models
+from odoo import fields, models
+
 
 class StockWarehouse(models.Model):
-    _name = 'stock.warehouse'
-    _inherit = ['stock.warehouse', 'enterprisepulse.abstract.model']
+    _inherit = 'stock.warehouse'
+    _description = 'Enterprise Pulse: Stock Warehouse Extension'
 
-    location_type = fields.Char(string="Location Type")
-    region = fields.Char(string="Region")
+    location_type = fields.Char(string='Location Type')
+    market = fields.Char(string='Commercial Market')
+    region = fields.Char(string='Region')
+    country_id = fields.Many2one('res.country', string='Country')
+    state_id = fields.Many2one('res.country.state', string='State / Governorate')
+    city = fields.Char(string='City')
+    latitude = fields.Float(string='Latitude', digits=(10, 7))
+    longitude = fields.Float(string='Longitude', digits=(10, 7))
+    source_location_code = fields.Char(string='Source Location Code', index=True, copy=False)
 
-    country = fields.Char(string="Country")
-    state = fields.Char(string="State")
-    city = fields.Char(string="City")
-    latitude = fields.Float(string="Latitude", digits=(10, 7))
-    longitude = fields.Float(string="Longitude", digits=(10, 7))
-
-    source_location_id = fields.Char(string="Source Location")
+    # --- Inline mixin fields ---
+    source_record_id = fields.Char(string='Source Record ID', index=True, copy=False)
+    source_dataset_id = fields.Many2one(
+        'source.dataset', string='Source Dataset', ondelete='set null'
+    )
+    is_active = fields.Boolean(string='EP Is Active', default=True)

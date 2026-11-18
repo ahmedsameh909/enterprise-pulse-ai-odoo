@@ -1,0 +1,201 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Top-level Application Menu -->
+    <menuitem id="menu_enterprisepulse_root"
+              name="EnterprisePulse"
+              web_icon="enterprise-pulse-ai-odoo,static/description/icon.png"
+              sequence="10"/>
+
+    <!-- Layer 1: Master Data & Shared Entities -->
+    <menuitem id="menu_enterprisepulse_master_data"
+              name="Master Data"
+              parent="menu_enterprisepulse_root"
+              sequence="10"/>
+
+    <menuitem id="menu_ep_companies"
+              name="Companies"
+              parent="menu_enterprisepulse_master_data"
+              action="base.action_res_company_form"
+              sequence="10"/>
+
+    <menuitem id="menu_ep_partners"
+              name="Partners (Customers &amp; Suppliers)"
+              parent="menu_enterprisepulse_master_data"
+              action="contacts.action_contacts"
+              sequence="20"/>
+
+    <menuitem id="menu_ep_product_categories"
+              name="Product Categories"
+              parent="menu_enterprisepulse_master_data"
+              action="product.product_category_action_form"
+              sequence="30"/>
+
+    <menuitem id="menu_ep_products"
+              name="Products"
+              parent="menu_enterprisepulse_master_data"
+              action="product.product_template_action"
+              sequence="40"/>
+
+    <menuitem id="menu_ep_departments"
+              name="Departments"
+              parent="menu_enterprisepulse_master_data"
+              action="action_enterprise_department"
+              sequence="50"/>
+
+    <menuitem id="menu_ep_warehouses"
+              name="Warehouses"
+              parent="menu_enterprisepulse_master_data"
+              action="stock.action_warehouse_form"
+              sequence="60"/>
+
+    <menuitem id="menu_ep_locations"
+              name="Locations"
+              parent="menu_enterprisepulse_master_data"
+              action="stock.action_location_form"
+              sequence="70"/>
+
+    <menuitem id="menu_ep_time_periods"
+              name="Time Periods"
+              parent="menu_enterprisepulse_master_data"
+              action="action_time_period"
+              sequence="80"/>
+
+    <!-- Layer 2: Operations & Transactions -->
+    <menuitem id="menu_enterprisepulse_operations"
+              name="Operations"
+              parent="menu_enterprisepulse_root"
+              sequence="20"/>
+
+    <menuitem id="menu_ep_sale_orders"
+              name="Sales Orders"
+              parent="menu_enterprisepulse_operations"
+              action="sale.action_orders"
+              sequence="10"/>
+
+    <menuitem id="menu_ep_purchase_orders"
+              name="Purchase Orders"
+              parent="menu_enterprisepulse_operations"
+              action="purchase.purchase_rfq"
+              sequence="20"/>
+
+    <menuitem id="menu_ep_shipments_deliveries"
+              name="Shipments &amp; Receipts"
+              parent="menu_enterprisepulse_operations"
+              action="stock.action_picking_tree_all"
+              sequence="30"/>
+
+    <menuitem id="menu_ep_product_suppliers"
+              name="Product Suppliers"
+              parent="menu_enterprisepulse_operations"
+              action="action_product_supplier_info"
+              sequence="40"/>
+
+    <!-- Layer 3: Inventory & Operational Context -->
+    <menuitem id="menu_enterprisepulse_inventory_context"
+              name="Inventory &amp; Context"
+              parent="menu_enterprisepulse_root"
+              sequence="30"/>
+
+    <menuitem id="menu_ep_stock_snapshots"
+              name="Stock Snapshots"
+              parent="menu_enterprisepulse_inventory_context"
+              action="action_inventory_stock_snapshot"
+              sequence="10"/>
+
+    <menuitem id="menu_ep_inventory_flows"
+              name="Inventory Flows"
+              parent="menu_enterprisepulse_inventory_context"
+              action="action_inventory_flow"
+              sequence="20"/>
+
+    <menuitem id="menu_ep_stockout_observations"
+              name="Stockout Observations"
+              parent="menu_enterprisepulse_inventory_context"
+              action="action_stockout_observation"
+              sequence="30"/>
+
+    <menuitem id="menu_ep_inventory_policy_params"
+              name="Inventory Policy Parameters"
+              parent="menu_enterprisepulse_inventory_context"
+              action="action_inventory_policy_params"
+              sequence="40"/>
+
+    <menuitem id="menu_ep_supply_risk_profiles"
+              name="Supply Risk Profiles"
+              parent="menu_enterprisepulse_inventory_context"
+              action="action_supply_risk_profile"
+              sequence="50"/>
+
+    <menuitem id="menu_ep_weather_context"
+              name="Weather Context"
+              parent="menu_enterprisepulse_inventory_context"
+              action="action_weather_context"
+              sequence="60"/>
+
+    <menuitem id="menu_ep_commercial_context"
+              name="Commercial Context"
+              parent="menu_enterprisepulse_inventory_context"
+              action="action_commercial_context"
+              sequence="70"/>
+
+    <!-- Layer 4: Analytics & Time Series -->
+    <menuitem id="menu_enterprisepulse_analytics"
+              name="Analytics &amp; Series"
+              parent="menu_enterprisepulse_root"
+              sequence="40"/>
+
+    <menuitem id="menu_ep_sales_daily_aggregates"
+              name="Daily Sales Aggregates"
+              parent="menu_enterprisepulse_analytics"
+              action="action_sales_daily_aggregate"
+              sequence="10"/>
+
+    <menuitem id="menu_ep_sales_time_series"
+              name="Sales Time Series"
+              parent="menu_enterprisepulse_analytics"
+              action="action_sales_time_series"
+              sequence="20"/>
+
+    <menuitem id="menu_ep_store_family_daily_sales"
+              name="Store-Family Daily Sales"
+              parent="menu_enterprisepulse_analytics"
+              action="action_store_family_daily_sales"
+              sequence="30"/>
+
+    <menuitem id="menu_ep_supplier_monthly_kpis"
+              name="Supplier Monthly KPIs"
+              parent="menu_enterprisepulse_analytics"
+              action="action_supplier_monthly_kpi"
+              sequence="40"/>
+
+    <menuitem id="menu_ep_sales_forecast_windows"
+              name="Sales Forecast Windows"
+              parent="menu_enterprisepulse_analytics"
+              action="action_sales_forecast_window"
+              sequence="50"/>
+
+    <!-- Layer 5: External Data Integration -->
+    <menuitem id="menu_enterprisepulse_data_integration"
+              name="Data Integration"
+              parent="menu_enterprisepulse_root"
+              sequence="50"/>
+
+    <menuitem id="menu_ep_source_datasets"
+              name="Source Datasets"
+              parent="menu_enterprisepulse_data_integration"
+              action="action_source_dataset"
+              sequence="10"/>
+
+    <menuitem id="menu_ep_source_field_mappings"
+              name="Field Mappings"
+              parent="menu_enterprisepulse_data_integration"
+              action="action_source_field_mapping"
+              sequence="20"/>
+
+    <menuitem id="menu_ep_data_quality_flags"
+              name="Data Quality Flags"
+              parent="menu_enterprisepulse_data_integration"
+              action="action_data_quality_flag"
+              sequence="30"/>
+</odoo>
+

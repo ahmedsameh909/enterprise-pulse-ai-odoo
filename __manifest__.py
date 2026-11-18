@@ -1,22 +1,36 @@
-{'name': "Enterprise Pulse",
- 'author': "Eng Ahmed Sameh, Eng Karim Shawky",
- 'category': "",
- 'version': "18.0.0.1.0",
- 'depends': [
-     'base', 'hr', 'contacts', 'account', 'stock','purchase', 'sale_management'
- ],
- 'data': [
-    'security/ir.model.access.csv',
-    'views/res_company_view.xml',
-    'views/res_partner_view.xml',
-    'views/stock_location.xml',
-    'views/stock_warehouse.xml',
-    'views/product_category.xml',
-    'views/product_template.xml',
- ],
- 'assets' : {
- }
- ,
- 'license': 'LGPL-3',
- 'application': True,
- }
+{
+    'name': "Enterprise Pulse",
+    'summary': "EnterprisePulse Canonical Database Schema & Data Dictionary (Sections 1-8)",
+    'author': "Eng Ahmed Sameh, Eng Karim Shawky",
+    'category': "Operations",
+    'version': "18.0.1.0.0",
+    'depends': [
+        'base',
+        'hr',
+        'contacts',
+        'account',
+        'stock',
+        'purchase',
+        'sale_management',
+    ],
+    'data': [
+        'security/ir.model.access.csv',
+        'views/department_view.xml',
+        'views/time_period_view.xml',
+        'views/res_company_view.xml',
+        'views/res_partner_view.xml',
+        'views/product_category.xml',
+        'views/product_template.xml',
+        'views/stock_location.xml',
+        'views/stock_warehouse.xml',
+        'views/operational_transactions_view.xml',
+        'views/inventory_context_view.xml',
+        'views/analytics_view.xml',
+        'views/source_dataset_view.xml',
+        'views/menu_views.xml',
+    ],
+    'assets': {},
+    'license': 'LGPL-3',
+    'application': True,
+    'installable': True,
+}

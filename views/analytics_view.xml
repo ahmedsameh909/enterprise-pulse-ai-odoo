@@ -1,0 +1,311 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Sales Daily Aggregates -->
+    <record id="view_sales_daily_aggregate_tree" model="ir.ui.view">
+        <field name="name">sales.daily.aggregate.list</field>
+        <field name="model">sales.daily.aggregate</field>
+        <field name="arch" type="xml">
+            <list string="Daily Sales Aggregates">
+                <field name="date"/>
+                <field name="company_id"/>
+                <field name="location_id"/>
+                <field name="product_id"/>
+                <field name="category_id"/>
+                <field name="sales_amount"/>
+                <field name="currency_id" invisible="1"/>
+                <field name="units_sold"/>
+                <field name="order_count"/>
+                <field name="profit_amount"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_sales_daily_aggregate_form" model="ir.ui.view">
+        <field name="name">sales.daily.aggregate.form</field>
+        <field name="model">sales.daily.aggregate</field>
+        <field name="arch" type="xml">
+            <form string="Sales Daily Aggregate">
+                <sheet>
+                    <group>
+                        <group string="Aggregation Dimensions">
+                            <field name="company_id"/>
+                            <field name="date"/>
+                            <field name="location_id"/>
+                            <field name="product_id"/>
+                            <field name="category_id"/>
+                        </group>
+                        <group string="Financial &amp; Quantity Measures">
+                            <field name="currency_id" invisible="1"/>
+                            <field name="sales_amount"/>
+                            <field name="units_sold"/>
+                            <field name="order_count"/>
+                            <field name="customer_count"/>
+                            <field name="discount_amount"/>
+                            <field name="profit_amount"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Enterprise Pulse Data Context" name="enterprise_pulse_context">
+                            <group>
+                                <field name="source_dataset_id"/>
+                                <field name="source_record_id"/>
+                                <field name="is_active"/>
+                                <field name="create_date" readonly="1"/>
+                                <field name="write_date" readonly="1"/>
+                            </group>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_sales_daily_aggregate" model="ir.actions.act_window">
+        <field name="name">Sales Daily Aggregates</field>
+        <field name="res_model">sales.daily.aggregate</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <!-- Sales Time Series -->
+    <record id="view_sales_time_series_tree" model="ir.ui.view">
+        <field name="name">sales.time.series.list</field>
+        <field name="model">sales.time.series</field>
+        <field name="arch" type="xml">
+            <list string="Sales Time Series">
+                <field name="date"/>
+                <field name="company_id"/>
+                <field name="product_id"/>
+                <field name="location_id"/>
+                <field name="category_id"/>
+                <field name="units_sold"/>
+                <field name="revenue"/>
+                <field name="price"/>
+                <field name="promotion_indicator" widget="boolean_toggle"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_sales_time_series_form" model="ir.ui.view">
+        <field name="name">sales.time.series.form</field>
+        <field name="model">sales.time.series</field>
+        <field name="arch" type="xml">
+            <form string="Sales Time Series Observation">
+                <sheet>
+                    <group>
+                        <group string="Observation Keys">
+                            <field name="company_id"/>
+                            <field name="date"/>
+                            <field name="product_id"/>
+                            <field name="location_id"/>
+                            <field name="category_id"/>
+                        </group>
+                        <group string="Series Values">
+                            <field name="units_sold"/>
+                            <field name="revenue"/>
+                            <field name="price"/>
+                            <field name="promotion_indicator"/>
+                            <field name="seasonal_indicator"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Enterprise Pulse Data Context" name="enterprise_pulse_context">
+                            <group>
+                                <field name="source_dataset_id"/>
+                                <field name="source_record_id"/>
+                                <field name="is_active"/>
+                                <field name="create_date" readonly="1"/>
+                                <field name="write_date" readonly="1"/>
+                            </group>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_sales_time_series" model="ir.actions.act_window">
+        <field name="name">Sales Time Series</field>
+        <field name="res_model">sales.time.series</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <!-- Store Family Daily Sales -->
+    <record id="view_store_family_daily_sales_tree" model="ir.ui.view">
+        <field name="name">store.family.daily.sales.list</field>
+        <field name="model">store.family.daily.sales</field>
+        <field name="arch" type="xml">
+            <list string="Store Family Daily Sales">
+                <field name="date"/>
+                <field name="company_id"/>
+                <field name="location_id"/>
+                <field name="family_name"/>
+                <field name="sales"/>
+                <field name="onpromotion"/>
+                <field name="oil_price"/>
+                <field name="holiday_flag" widget="boolean_toggle"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_store_family_daily_sales_form" model="ir.ui.view">
+        <field name="name">store.family.daily.sales.form</field>
+        <field name="model">store.family.daily.sales</field>
+        <field name="arch" type="xml">
+            <form string="Store Family Daily Sales">
+                <sheet>
+                    <group>
+                        <group string="Store &amp; Family">
+                            <field name="company_id"/>
+                            <field name="location_id"/>
+                            <field name="family_name"/>
+                            <field name="date"/>
+                        </group>
+                        <group string="Measures &amp; Features">
+                            <field name="sales"/>
+                            <field name="onpromotion"/>
+                            <field name="oil_price"/>
+                            <field name="holiday_flag"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Enterprise Pulse Data Context" name="enterprise_pulse_context">
+                            <group>
+                                <field name="source_dataset_id"/>
+                                <field name="source_record_id"/>
+                                <field name="is_active"/>
+                                <field name="create_date" readonly="1"/>
+                                <field name="write_date" readonly="1"/>
+                            </group>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_store_family_daily_sales" model="ir.actions.act_window">
+        <field name="name">Store Family Daily Sales</field>
+        <field name="res_model">store.family.daily.sales</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <!-- Supplier Monthly KPIs -->
+    <record id="view_supplier_monthly_kpi_tree" model="ir.ui.view">
+        <field name="name">supplier.monthly.kpi.list</field>
+        <field name="model">supplier.monthly.kpi</field>
+        <field name="arch" type="xml">
+            <list string="Supplier Monthly KPIs">
+                <field name="period_start"/>
+                <field name="company_id"/>
+                <field name="supplier_id"/>
+                <field name="total_cost"/>
+                <field name="total_quantity"/>
+                <field name="average_lead_time_days"/>
+                <field name="on_time_delivery_rate"/>
+                <field name="defect_rate"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_supplier_monthly_kpi_form" model="ir.ui.view">
+        <field name="name">supplier.monthly.kpi.form</field>
+        <field name="model">supplier.monthly.kpi</field>
+        <field name="arch" type="xml">
+            <form string="Supplier Monthly KPI">
+                <sheet>
+                    <group>
+                        <group string="Supplier &amp; Period">
+                            <field name="company_id"/>
+                            <field name="supplier_id"/>
+                            <field name="period_start"/>
+                        </group>
+                        <group string="Performance Indicators">
+                            <field name="total_cost"/>
+                            <field name="total_quantity"/>
+                            <field name="average_lead_time_days"/>
+                            <field name="on_time_delivery_rate"/>
+                            <field name="defect_rate"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Enterprise Pulse Data Context" name="enterprise_pulse_context">
+                            <group>
+                                <field name="source_dataset_id"/>
+                                <field name="source_record_id"/>
+                                <field name="is_active"/>
+                                <field name="create_date" readonly="1"/>
+                                <field name="write_date" readonly="1"/>
+                            </group>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_supplier_monthly_kpi" model="ir.actions.act_window">
+        <field name="name">Supplier Monthly KPIs</field>
+        <field name="res_model">supplier.monthly.kpi</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <!-- Sales Forecast Windows -->
+    <record id="view_sales_forecast_window_tree" model="ir.ui.view">
+        <field name="name">sales.forecast.window.list</field>
+        <field name="model">sales.forecast.window</field>
+        <field name="arch" type="xml">
+            <list string="Sales Forecast Windows">
+                <field name="forecast_origin"/>
+                <field name="company_id"/>
+                <field name="window_type"/>
+                <field name="horizon_days"/>
+                <field name="start_date"/>
+                <field name="end_date"/>
+                <field name="product_id"/>
+                <field name="location_id"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_sales_forecast_window_form" model="ir.ui.view">
+        <field name="name">sales.forecast.window.form</field>
+        <field name="model">sales.forecast.window</field>
+        <field name="arch" type="xml">
+            <form string="Sales Forecast Window">
+                <sheet>
+                    <group>
+                        <group string="Window Horizon">
+                            <field name="company_id"/>
+                            <field name="forecast_origin"/>
+                            <field name="window_type"/>
+                            <field name="horizon_days"/>
+                            <field name="start_date"/>
+                            <field name="end_date"/>
+                        </group>
+                        <group string="Entity Scope">
+                            <field name="product_id"/>
+                            <field name="location_id"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Enterprise Pulse Data Context" name="enterprise_pulse_context">
+                            <group>
+                                <field name="source_dataset_id"/>
+                                <field name="source_record_id"/>
+                                <field name="is_active"/>
+                                <field name="create_date" readonly="1"/>
+                                <field name="write_date" readonly="1"/>
+                            </group>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_sales_forecast_window" model="ir.actions.act_window">
+        <field name="name">Forecast Windows</field>
+        <field name="res_model">sales.forecast.window</field>
+        <field name="view_mode">list,form</field>
+    </record>
+</odoo>
