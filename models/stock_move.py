@@ -5,6 +5,7 @@ class StockMove(models.Model):
     _inherit = 'stock.move'
     _description = 'Enterprise Pulse: Stock Move Extension'
 
+    movement_notes = fields.Text(string='Movement Notes')
     movement_type = fields.Selection([
         ('receipt', 'Receipt'),
         ('delivery', 'Delivery'),

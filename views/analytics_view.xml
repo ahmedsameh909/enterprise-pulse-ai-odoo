@@ -12,7 +12,7 @@
                 <field name="product_id"/>
                 <field name="category_id"/>
                 <field name="sales_amount"/>
-                <field name="currency_id" invisible="1"/>
+                <field name="currency_id" column_invisible="1"/>
                 <field name="units_sold"/>
                 <field name="order_count"/>
                 <field name="profit_amount"/>
@@ -25,17 +25,18 @@
         <field name="model">sales.daily.aggregate</field>
         <field name="arch" type="xml">
             <form string="Sales Daily Aggregate">
-                <sheet>
-                    <group>
-                        <group string="Aggregation Dimensions">
+                <sheet class="ep_form ep_series">
+                    <h2 class="ep_heading">Sales Daily Aggregate</h2>
+                    <group class="ep_panel">
+                        <group string="Date &amp; product">
                             <field name="company_id"/>
                             <field name="date"/>
                             <field name="location_id"/>
                             <field name="product_id"/>
                             <field name="category_id"/>
                         </group>
-                        <group string="Financial &amp; Quantity Measures">
-                            <field name="currency_id" invisible="1"/>
+                        <group string="Sales &amp; profit">
+                            <field name="currency_id"/>
                             <field name="sales_amount"/>
                             <field name="units_sold"/>
                             <field name="order_count"/>
@@ -44,17 +45,17 @@
                             <field name="profit_amount"/>
                         </group>
                     </group>
-                    <notebook>
-                        <page string="Enterprise Pulse Data Context" name="enterprise_pulse_context">
-                            <group>
-                                <field name="source_dataset_id"/>
-                                <field name="source_record_id"/>
-                                <field name="is_active"/>
-                                <field name="create_date" readonly="1"/>
-                                <field name="write_date" readonly="1"/>
-                            </group>
-                        </page>
-                    </notebook>
+                    <group name="enterprise_pulse_context" class="ep_panel ep_metadata">
+                        <group string="Data source">
+                            <field name="source_dataset_id"/>
+                            <field name="source_record_id"/>
+                            <field name="is_active" string="Active" widget="boolean_toggle"/>
+                        </group>
+                        <group string="Record history">
+                            <field name="create_date" string="Created" readonly="1"/>
+                            <field name="write_date" string="Last updated" readonly="1"/>
+                        </group>
+                    </group>
                 </sheet>
             </form>
         </field>
@@ -78,6 +79,7 @@
                 <field name="location_id"/>
                 <field name="category_id"/>
                 <field name="units_sold"/>
+                <field name="sales_amount"/>
                 <field name="revenue"/>
                 <field name="price"/>
                 <field name="promotion_indicator" widget="boolean_toggle"/>
@@ -90,34 +92,36 @@
         <field name="model">sales.time.series</field>
         <field name="arch" type="xml">
             <form string="Sales Time Series Observation">
-                <sheet>
-                    <group>
-                        <group string="Observation Keys">
+                <sheet class="ep_form ep_series">
+                    <h2 class="ep_heading">Sales Time Series Observation</h2>
+                    <group class="ep_panel">
+                        <group string="Observation details">
                             <field name="company_id"/>
                             <field name="date"/>
                             <field name="product_id"/>
                             <field name="location_id"/>
                             <field name="category_id"/>
                         </group>
-                        <group string="Series Values">
+                        <group string="Sales &amp; seasonality">
                             <field name="units_sold"/>
+                            <field name="sales_amount"/>
                             <field name="revenue"/>
                             <field name="price"/>
-                            <field name="promotion_indicator"/>
-                            <field name="seasonal_indicator"/>
+                            <field name="promotion_indicator" string="On promotion"/>
+                            <field name="seasonal_indicator" string="Season or event"/>
                         </group>
                     </group>
-                    <notebook>
-                        <page string="Enterprise Pulse Data Context" name="enterprise_pulse_context">
-                            <group>
-                                <field name="source_dataset_id"/>
-                                <field name="source_record_id"/>
-                                <field name="is_active"/>
-                                <field name="create_date" readonly="1"/>
-                                <field name="write_date" readonly="1"/>
-                            </group>
-                        </page>
-                    </notebook>
+                    <group name="enterprise_pulse_context" class="ep_panel ep_metadata">
+                        <group string="Data source">
+                            <field name="source_dataset_id"/>
+                            <field name="source_record_id"/>
+                            <field name="is_active" string="Active" widget="boolean_toggle"/>
+                        </group>
+                        <group string="Record history">
+                            <field name="create_date" string="Created" readonly="1"/>
+                            <field name="write_date" string="Last updated" readonly="1"/>
+                        </group>
+                    </group>
                 </sheet>
             </form>
         </field>
@@ -137,10 +141,10 @@
             <list string="Store Family Daily Sales">
                 <field name="date"/>
                 <field name="company_id"/>
-                <field name="location_id"/>
-                <field name="family_name"/>
-                <field name="sales"/>
-                <field name="onpromotion"/>
+                <field name="store_id"/>
+                <field name="product_family_id"/>
+                <field name="sales" string="Sales"/>
+                <field name="onpromotion" string="On promotion"/>
                 <field name="oil_price"/>
                 <field name="holiday_flag" widget="boolean_toggle"/>
             </list>
@@ -152,32 +156,35 @@
         <field name="model">store.family.daily.sales</field>
         <field name="arch" type="xml">
             <form string="Store Family Daily Sales">
-                <sheet>
-                    <group>
+                <sheet class="ep_form ep_series">
+                    <h2 class="ep_heading">Store Family Daily Sales</h2>
+                    <group class="ep_panel">
                         <group string="Store &amp; Family">
                             <field name="company_id"/>
-                            <field name="location_id"/>
-                            <field name="family_name"/>
+                            <field name="store_id" required="not location_id"/>
+                            <field name="product_family_id" required="not family_name"/>
+                            <field name="location_id" invisible="store_id or not location_id" string="Imported location"/>
+                            <field name="family_name" invisible="product_family_id or not family_name"/>
                             <field name="date"/>
                         </group>
-                        <group string="Measures &amp; Features">
-                            <field name="sales"/>
-                            <field name="onpromotion"/>
+                        <group string="Sales &amp; promotions">
+                            <field name="sales" string="Sales"/>
+                            <field name="onpromotion" string="On promotion"/>
                             <field name="oil_price"/>
                             <field name="holiday_flag"/>
                         </group>
                     </group>
-                    <notebook>
-                        <page string="Enterprise Pulse Data Context" name="enterprise_pulse_context">
-                            <group>
-                                <field name="source_dataset_id"/>
-                                <field name="source_record_id"/>
-                                <field name="is_active"/>
-                                <field name="create_date" readonly="1"/>
-                                <field name="write_date" readonly="1"/>
-                            </group>
-                        </page>
-                    </notebook>
+                    <group name="enterprise_pulse_context" class="ep_panel ep_metadata">
+                        <group string="Data source">
+                            <field name="source_dataset_id"/>
+                            <field name="source_record_id"/>
+                            <field name="is_active" string="Active" widget="boolean_toggle"/>
+                        </group>
+                        <group string="Record history">
+                            <field name="create_date" string="Created" readonly="1"/>
+                            <field name="write_date" string="Last updated" readonly="1"/>
+                        </group>
+                    </group>
                 </sheet>
             </form>
         </field>
@@ -212,8 +219,9 @@
         <field name="model">supplier.monthly.kpi</field>
         <field name="arch" type="xml">
             <form string="Supplier Monthly KPI">
-                <sheet>
-                    <group>
+                <sheet class="ep_form ep_series">
+                    <h2 class="ep_heading">Supplier Monthly KPI</h2>
+                    <group class="ep_panel">
                         <group string="Supplier &amp; Period">
                             <field name="company_id"/>
                             <field name="supplier_id"/>
@@ -227,17 +235,17 @@
                             <field name="defect_rate"/>
                         </group>
                     </group>
-                    <notebook>
-                        <page string="Enterprise Pulse Data Context" name="enterprise_pulse_context">
-                            <group>
-                                <field name="source_dataset_id"/>
-                                <field name="source_record_id"/>
-                                <field name="is_active"/>
-                                <field name="create_date" readonly="1"/>
-                                <field name="write_date" readonly="1"/>
-                            </group>
-                        </page>
-                    </notebook>
+                    <group name="enterprise_pulse_context" class="ep_panel ep_metadata">
+                        <group string="Data source">
+                            <field name="source_dataset_id"/>
+                            <field name="source_record_id"/>
+                            <field name="is_active" string="Active" widget="boolean_toggle"/>
+                        </group>
+                        <group string="Record history">
+                            <field name="create_date" string="Created" readonly="1"/>
+                            <field name="write_date" string="Last updated" readonly="1"/>
+                        </group>
+                    </group>
                 </sheet>
             </form>
         </field>
@@ -272,8 +280,9 @@
         <field name="model">sales.forecast.window</field>
         <field name="arch" type="xml">
             <form string="Sales Forecast Window">
-                <sheet>
-                    <group>
+                <sheet class="ep_form ep_series">
+                    <h2 class="ep_heading">Sales Forecast Window</h2>
+                    <group class="ep_panel">
                         <group string="Window Horizon">
                             <field name="company_id"/>
                             <field name="forecast_origin"/>
@@ -287,17 +296,17 @@
                             <field name="location_id"/>
                         </group>
                     </group>
-                    <notebook>
-                        <page string="Enterprise Pulse Data Context" name="enterprise_pulse_context">
-                            <group>
-                                <field name="source_dataset_id"/>
-                                <field name="source_record_id"/>
-                                <field name="is_active"/>
-                                <field name="create_date" readonly="1"/>
-                                <field name="write_date" readonly="1"/>
-                            </group>
-                        </page>
-                    </notebook>
+                    <group name="enterprise_pulse_context" class="ep_panel ep_metadata">
+                        <group string="Data source">
+                            <field name="source_dataset_id"/>
+                            <field name="source_record_id"/>
+                            <field name="is_active" string="Active" widget="boolean_toggle"/>
+                        </group>
+                        <group string="Record history">
+                            <field name="create_date" string="Created" readonly="1"/>
+                            <field name="write_date" string="Last updated" readonly="1"/>
+                        </group>
+                    </group>
                 </sheet>
             </form>
         </field>

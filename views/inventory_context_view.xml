@@ -11,8 +11,9 @@
                 <field name="product_id"/>
                 <field name="location_id"/>
                 <field name="on_hand_quantity"/>
+                <field name="reserved_quantity"/>
                 <field name="available_quantity"/>
-                <field name="reorder_point"/>
+                <field name="reorder_point" string="Reorder level"/>
                 <field name="safety_stock"/>
                 <field name="stockout_flag" widget="boolean_toggle"/>
             </list>
@@ -24,9 +25,10 @@
         <field name="model">inventory.stock.snapshot</field>
         <field name="arch" type="xml">
             <form string="Inventory Stock Snapshot">
-                <sheet>
-                    <group>
-                        <group string="Core Dimensions">
+                <sheet class="ep_form ep_inventory">
+                    <h2 class="ep_heading">Inventory Stock Snapshot</h2>
+                    <group class="ep_panel">
+                        <group string="Product &amp; location">
                             <field name="company_id"/>
                             <field name="product_id"/>
                             <field name="location_id"/>
@@ -40,24 +42,28 @@
                             <field name="outgoing_quantity"/>
                         </group>
                     </group>
-                    <group string="Policy &amp; Flags">
-                        <field name="reorder_point"/>
-                        <field name="safety_stock"/>
-                        <field name="lead_time_days"/>
-                        <field name="backorder_flag"/>
-                        <field name="stockout_flag"/>
+                    <group class="ep_panel">
+                        <group string="Replenishment">
+                            <field name="reorder_point" string="Reorder level"/>
+                            <field name="safety_stock"/>
+                            <field name="lead_time_days" string="Lead time (days)"/>
+                        </group>
+                        <group string="Availability">
+                            <field name="backorder_flag" string="Backorder"/>
+                            <field name="stockout_flag" string="Out of stock"/>
+                        </group>
                     </group>
-                    <notebook>
-                        <page string="Enterprise Pulse Data Context" name="enterprise_pulse_context">
-                            <group>
-                                <field name="source_dataset_id"/>
-                                <field name="source_record_id"/>
-                                <field name="is_active"/>
-                                <field name="create_date" readonly="1"/>
-                                <field name="write_date" readonly="1"/>
-                            </group>
-                        </page>
-                    </notebook>
+                    <group name="enterprise_pulse_context" class="ep_panel ep_metadata">
+                        <group string="Data source">
+                            <field name="source_dataset_id"/>
+                            <field name="source_record_id"/>
+                            <field name="is_active" string="Active" widget="boolean_toggle"/>
+                        </group>
+                        <group string="Record history">
+                            <field name="create_date" string="Created" readonly="1"/>
+                            <field name="write_date" string="Last updated" readonly="1"/>
+                        </group>
+                    </group>
                 </sheet>
             </form>
         </field>
@@ -92,8 +98,9 @@
         <field name="model">stockout.observation</field>
         <field name="arch" type="xml">
             <form string="Stockout Observation">
-                <sheet>
-                    <group>
+                <sheet class="ep_form ep_inventory">
+                    <h2 class="ep_heading">Stockout Observation</h2>
+                    <group class="ep_panel">
                         <group string="Observation Details">
                             <field name="company_id"/>
                             <field name="product_id"/>
@@ -107,17 +114,17 @@
                             <field name="observation_source"/>
                         </group>
                     </group>
-                    <notebook>
-                        <page string="Enterprise Pulse Data Context" name="enterprise_pulse_context">
-                            <group>
-                                <field name="source_dataset_id"/>
-                                <field name="source_record_id"/>
-                                <field name="is_active"/>
-                                <field name="create_date" readonly="1"/>
-                                <field name="write_date" readonly="1"/>
-                            </group>
-                        </page>
-                    </notebook>
+                    <group name="enterprise_pulse_context" class="ep_panel ep_metadata">
+                        <group string="Data source">
+                            <field name="source_dataset_id"/>
+                            <field name="source_record_id"/>
+                            <field name="is_active" string="Active" widget="boolean_toggle"/>
+                        </group>
+                        <group string="Record history">
+                            <field name="create_date" string="Created" readonly="1"/>
+                            <field name="write_date" string="Last updated" readonly="1"/>
+                        </group>
+                    </group>
                 </sheet>
             </form>
         </field>
@@ -152,8 +159,9 @@
         <field name="model">inventory.flow</field>
         <field name="arch" type="xml">
             <form string="Inventory Flow">
-                <sheet>
-                    <group>
+                <sheet class="ep_form ep_inventory">
+                    <h2 class="ep_heading">Inventory Flow</h2>
+                    <group class="ep_panel">
                         <group string="Flow Identification">
                             <field name="company_id"/>
                             <field name="product_id"/>
@@ -169,17 +177,17 @@
                             <field name="reference_id"/>
                         </group>
                     </group>
-                    <notebook>
-                        <page string="Enterprise Pulse Data Context" name="enterprise_pulse_context">
-                            <group>
-                                <field name="source_dataset_id"/>
-                                <field name="source_record_id"/>
-                                <field name="is_active"/>
-                                <field name="create_date" readonly="1"/>
-                                <field name="write_date" readonly="1"/>
-                            </group>
-                        </page>
-                    </notebook>
+                    <group name="enterprise_pulse_context" class="ep_panel ep_metadata">
+                        <group string="Data source">
+                            <field name="source_dataset_id"/>
+                            <field name="source_record_id"/>
+                            <field name="is_active" string="Active" widget="boolean_toggle"/>
+                        </group>
+                        <group string="Record history">
+                            <field name="create_date" string="Created" readonly="1"/>
+                            <field name="write_date" string="Last updated" readonly="1"/>
+                        </group>
+                    </group>
                 </sheet>
             </form>
         </field>
@@ -215,8 +223,9 @@
         <field name="model">inventory.policy.params</field>
         <field name="arch" type="xml">
             <form string="Inventory Policy Parameters">
-                <sheet>
-                    <group>
+                <sheet class="ep_form ep_inventory">
+                    <h2 class="ep_heading">Inventory Policy Parameters</h2>
+                    <group class="ep_panel">
                         <group string="Policy Scope">
                             <field name="company_id"/>
                             <field name="product_id"/>
@@ -236,17 +245,17 @@
                             <field name="effective_to"/>
                         </group>
                     </group>
-                    <notebook>
-                        <page string="Enterprise Pulse Data Context" name="enterprise_pulse_context">
-                            <group>
-                                <field name="source_dataset_id"/>
-                                <field name="source_record_id"/>
-                                <field name="is_active"/>
-                                <field name="create_date" readonly="1"/>
-                                <field name="write_date" readonly="1"/>
-                            </group>
-                        </page>
-                    </notebook>
+                    <group name="enterprise_pulse_context" class="ep_panel ep_metadata">
+                        <group string="Data source">
+                            <field name="source_dataset_id"/>
+                            <field name="source_record_id"/>
+                            <field name="is_active" string="Active" widget="boolean_toggle"/>
+                        </group>
+                        <group string="Record history">
+                            <field name="create_date" string="Created" readonly="1"/>
+                            <field name="write_date" string="Last updated" readonly="1"/>
+                        </group>
+                    </group>
                 </sheet>
             </form>
         </field>
@@ -280,8 +289,9 @@
         <field name="model">supply.risk.profile</field>
         <field name="arch" type="xml">
             <form string="Supply Risk Profile">
-                <sheet>
-                    <group>
+                <sheet class="ep_form ep_inventory">
+                    <h2 class="ep_heading">Supply Risk Profile</h2>
+                    <group class="ep_panel">
                         <group string="Entity Scope">
                             <field name="company_id"/>
                             <field name="product_id"/>
@@ -297,17 +307,17 @@
                             <field name="potential_stockout_risk"/>
                         </group>
                     </group>
-                    <notebook>
-                        <page string="Enterprise Pulse Data Context" name="enterprise_pulse_context">
-                            <group>
-                                <field name="source_dataset_id"/>
-                                <field name="source_record_id"/>
-                                <field name="is_active"/>
-                                <field name="create_date" readonly="1"/>
-                                <field name="write_date" readonly="1"/>
-                            </group>
-                        </page>
-                    </notebook>
+                    <group name="enterprise_pulse_context" class="ep_panel ep_metadata">
+                        <group string="Data source">
+                            <field name="source_dataset_id"/>
+                            <field name="source_record_id"/>
+                            <field name="is_active" string="Active" widget="boolean_toggle"/>
+                        </group>
+                        <group string="Record history">
+                            <field name="create_date" string="Created" readonly="1"/>
+                            <field name="write_date" string="Last updated" readonly="1"/>
+                        </group>
+                    </group>
                 </sheet>
             </form>
         </field>
@@ -340,8 +350,9 @@
         <field name="model">weather.context</field>
         <field name="arch" type="xml">
             <form string="Weather Context">
-                <sheet>
-                    <group>
+                <sheet class="ep_form ep_inventory">
+                    <h2 class="ep_heading">Weather Context</h2>
+                    <group class="ep_panel">
                         <group string="Observation Details">
                             <field name="location_id"/>
                             <field name="weather_date"/>
@@ -355,17 +366,17 @@
                             <field name="weather_condition"/>
                         </group>
                     </group>
-                    <notebook>
-                        <page string="Enterprise Pulse Data Context" name="enterprise_pulse_context">
-                            <group>
-                                <field name="source_dataset_id"/>
-                                <field name="source_record_id"/>
-                                <field name="is_active"/>
-                                <field name="create_date" readonly="1"/>
-                                <field name="write_date" readonly="1"/>
-                            </group>
-                        </page>
-                    </notebook>
+                    <group name="enterprise_pulse_context" class="ep_panel ep_metadata">
+                        <group string="Data source">
+                            <field name="source_dataset_id"/>
+                            <field name="source_record_id"/>
+                            <field name="is_active" string="Active" widget="boolean_toggle"/>
+                        </group>
+                        <group string="Record history">
+                            <field name="create_date" string="Created" readonly="1"/>
+                            <field name="write_date" string="Last updated" readonly="1"/>
+                        </group>
+                    </group>
                 </sheet>
             </form>
         </field>
@@ -400,8 +411,9 @@
         <field name="model">commercial.context</field>
         <field name="arch" type="xml">
             <form string="Commercial Context">
-                <sheet>
-                    <group>
+                <sheet class="ep_form ep_inventory">
+                    <h2 class="ep_heading">Commercial Context</h2>
+                    <group class="ep_panel">
                         <group string="Context Scope">
                             <field name="company_id"/>
                             <field name="product_id"/>
@@ -417,17 +429,17 @@
                             <field name="available_at"/>
                         </group>
                     </group>
-                    <notebook>
-                        <page string="Enterprise Pulse Data Context" name="enterprise_pulse_context">
-                            <group>
-                                <field name="source_dataset_id"/>
-                                <field name="source_record_id"/>
-                                <field name="is_active"/>
-                                <field name="create_date" readonly="1"/>
-                                <field name="write_date" readonly="1"/>
-                            </group>
-                        </page>
-                    </notebook>
+                    <group name="enterprise_pulse_context" class="ep_panel ep_metadata">
+                        <group string="Data source">
+                            <field name="source_dataset_id"/>
+                            <field name="source_record_id"/>
+                            <field name="is_active" string="Active" widget="boolean_toggle"/>
+                        </group>
+                        <group string="Record history">
+                            <field name="create_date" string="Created" readonly="1"/>
+                            <field name="write_date" string="Last updated" readonly="1"/>
+                        </group>
+                    </group>
                 </sheet>
             </form>
         </field>

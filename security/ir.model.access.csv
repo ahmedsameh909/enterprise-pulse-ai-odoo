@@ -17,3 +17,7 @@ access_sales_daily_aggregate_user,sales.daily.aggregate.user,model_sales_daily_a
 access_sales_time_series_user,sales.time.series.user,model_sales_time_series,base.group_user,1,1,1,1
 access_store_family_daily_sales_user,store.family.daily.sales.user,model_store_family_daily_sales,base.group_user,1,1,1,1
 access_supplier_monthly_kpi_user,supplier.monthly.kpi.user,model_supplier_monthly_kpi,base.group_user,1,1,1,1
+access_enterprise_store_user,enterprise.store.user,model_enterprise_store,base.group_user,1,1,1,1
+access_enterprise_product_family_user,enterprise.product.family.user,model_enterprise_product_family,base.group_user,1,1,1,1
+access_market_demo_admin,enterprise.market.demo.admin,model_enterprise_market_demo,base.group_system,1,1,1,1
+access_market_job_admin,enterprise.market.job.admin,model_enterprise_market_job,base.group_system,1,0,0,0

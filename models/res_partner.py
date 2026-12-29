@@ -20,6 +20,7 @@ class ResPartner(models.Model):
         string='Customer Segment',
         help='Business-defined segment, e.g. Consumer, Corporate, Home Office'
     )
+    contact_person = fields.Char(string='Supplier Contact')
     supplier_type = fields.Char(string='Supplier Type / Classification')
     lead_time_days = fields.Integer(string='Procurement Lead Time (Days)')
     segment = fields.Selection([

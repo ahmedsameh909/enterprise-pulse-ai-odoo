@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="utf-8"?>
+<templates xml:space="preserve">
+    <t t-name="enterprise_pulse.Operations">
+        <div t-if="data.purchase_access or data.shipping_access" class="ep-op-grid">
+            <div class="ep-loading ep-panel" t-if="!state.reports.operations and !sectionError" role="status">
+                <i class="fa fa-circle-o-notch fa-spin"/> Loading operations…
+            </div>
+            <t t-set="buy" t-value="state.reports.purchasing"/>
+            <section class="ep-panel" t-if="buy">
+                <div class="ep-panel-head">
+                    <h2>Purchasing</h2>
+                    <button class="ep-link" t-on-click="() => this.switchTab('purchasing')">All suppliers <i class="fa fa-angle-right"/></button>
+                </div>
+                <div class="ep-op-metrics">
+                    <button t-foreach="buy.cards.slice(0,3)" t-as="stat" t-key="stat.label"
+                            t-on-click="() => this.switchTab('purchasing',stat.table)">
+                        <span t-esc="stat.label"/>
+                        <b t-esc="stat_index === 0 ? format(stat.value) : number(stat.value)"/>
+                    </button>
+                </div>
+                <t t-set="leading" t-value="buy.tables[0].rows.slice().sort((a,b) => b.spend - a.spend).slice(0,4)"/>
+                <button class="ep-vendor" t-foreach="leading" t-as="vendor" t-key="vendor.id"
+                        t-on-click="() => this.openRecords(vendor.name, 'purchase.order', buy.tables[0].domain.concat([['partner_id', '=', vendor.id]]))">
+                    <span t-esc="cleanName(vendor.name)"/>
+                    <i><i t-attf-style="width:{{leading[0].spend ? 100 * vendor.spend / leading[0].spend : 0}}%"/></i>
+                    <b t-esc="format(vendor.spend)"/>
+                </button>
+                <div class="ep-note" t-if="!leading.length">No confirmed purchases in this selection.</div>
+            </section>
+            <t t-set="delivery" t-value="state.reports.delivery"/>
+            <section t-if="delivery" class="ep-panel">
+                <div class="ep-panel-head">
+                    <h2>Fulfillment</h2>
+                    <button class="ep-link" t-on-click="() => this.switchTab('delivery')">View details <i class="fa fa-angle-right"/></button>
+                </div>
+                <div class="ep-op-cards">
+                    <button t-foreach="delivery.cards" t-as="stat" t-key="stat.label"
+                            t-on-click="() => this.switchTab('delivery',stat.table)">
+                        <span t-esc="stat.label"/>
+                        <b t-esc="number(stat.value)"/>
+                        <i class="fa fa-angle-right"/>
+                    </button>
+                </div>
+                <div class="ep-note">Completed transfers by date of movement</div>
+            </section>
+        </div>
+    </t>
+    <t t-name="enterprise_pulse.Directory">
+        <t t-set="groups" t-value="directory"/>
+        <div class="ep-panel ep-directory-head">
+            <label class="ep-search">
+                <i class="fa fa-search"/>
+                <input type="search" placeholder="Search reports and records…" aria-label="Search reports" t-model="state.search"/>
+            </label>
+            <span>Open full Odoo lists with their own filters. Dashboard dates and warehouse do not apply here.</span>
+        </div>
+        <div class="ep-directory">
+            <section class="ep-panel" t-foreach="groups" t-as="group" t-key="group.id">
+                <div class="ep-panel-head">
+                    <h2 t-esc="group.name"/>
+                    <b t-esc="group.items.length"/>
+                </div>
+                <button t-foreach="group.items" t-as="item" t-key="item.id"
+                        t-on-click="() => this.action.doAction(item.actionID)">
+                    <span t-esc="item.name"/>
+                    <i class="fa fa-angle-right"/>
+                </button>
+            </section>
+        </div>
+        <div t-if="!groups.length" class="ep-empty">No matching reports.</div>
+    </t>
+</templates>

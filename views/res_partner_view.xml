@@ -5,25 +5,30 @@
         <field name="model">res.partner</field>
         <field name="inherit_id" ref="base.view_partner_form"/>
         <field name="arch" type="xml">
-            <xpath expr="//notebook" position="inside">
-                <page string="Enterprise Pulse Data Context" name="enterprise_pulse_context">
-                    <group>
-                        <group string="Canonical Features">
-                            <field name="customer_type"/>
-                            <field name="customer_segment"/>
-                            <field name="supplier_type"/>
-                            <field name="lead_time_days"/>
-                            <field name="segment"/>
-                        </group>
-                        <group string="Source Provenance &amp; Audit">
-                            <field name="source_dataset_id"/>
-                            <field name="source_record_id"/>
-                            <field name="is_active"/>
-                            <field name="create_date" readonly="1"/>
-                            <field name="write_date" readonly="1"/>
-                        </group>
+            <xpath expr="//sheet" position="inside">
+                <group name="ep_details" class="ep_panel ep_core">
+                    <group string="Customer profile">
+                        <field name="customer_type"/>
+                        <field name="customer_segment"/>
+                        <field name="segment" string="Segment group"/>
                     </group>
-                </page>
+                    <group string="Supplier details">
+                        <field name="supplier_type"/>
+                        <field name="contact_person"/>
+                        <field name="lead_time_days"/>
+                    </group>
+                </group>
+                <group name="enterprise_pulse_context" class="ep_panel ep_metadata">
+                    <group string="Data source">
+                        <field name="source_dataset_id"/>
+                        <field name="source_record_id"/>
+                        <field name="is_active" string="Active" widget="boolean_toggle"/>
+                    </group>
+                    <group string="Record history">
+                        <field name="create_date" string="Created" readonly="1"/>
+                        <field name="write_date" string="Last updated" readonly="1"/>
+                    </group>
+                </group>
             </xpath>
         </field>
     </record>

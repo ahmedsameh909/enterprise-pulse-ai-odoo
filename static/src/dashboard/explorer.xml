@@ -1,0 +1,109 @@
+<?xml version="1.0" encoding="utf-8"?>
+<templates xml:space="preserve">
+    <t t-name="enterprise_pulse.Explorer">
+        <div class="ep-explorer">
+            <div class="ep-cards">
+                <button t-foreach="props.section.cards" t-as="kpi" t-key="kpi.label"
+                        t-attf-class="ep-panel ep-stat ep-stat-{{kpi_index}}"
+                        t-on-click="() => this.select(kpi.table)">
+                    <span t-esc="kpi.label"/>
+                    <strong t-esc="show(kpi.key, kpi.value)"/>
+                    <i class="fa fa-arrow-right"/>
+                </button>
+            </div>
+            <section class="ep-panel ep-detail">
+                <nav class="ep-subnav" aria-label="Breakdown">
+                    <button t-foreach="props.section.tables" t-as="opt" t-key="opt.id"
+                            t-att-data-table="opt.id" t-att-aria-pressed="table.id === opt.id ? 'true' : 'false'"
+                            t-on-click="() => this.select(opt.id)" t-esc="opt.title"/>
+                </nav>
+                <t t-set="result" t-value="page"/>
+                <div class="ep-chart-wrap" t-att-class="{'ep-enlarged': state.expanded}">
+                    <div class="ep-panel-head">
+                        <h2 t-esc="table.title"/>
+                        <div class="ep-inline">
+                            <label t-if="!table.dated and result.total > 8" class="ep-control ep-compact">
+                                <span t-esc="prefs.scope === 'page' ? 'Current page' : prefs.scope === 'all' ? 'All results' : 'Top 8'"/>
+                                <i class="fa fa-angle-down"/>
+                                <select aria-label="Chart range" t-model="prefs.scope">
+                                    <option value="top">Top 8</option>
+                                    <option value="page">Current page</option>
+                                    <option value="all">All results</option>
+                                </select>
+                            </label>
+                            <label class="ep-control ep-compact">
+                                <span t-esc="table.columns.find(c => c.key === metric).label"/>
+                                <i class="fa fa-angle-down"/>
+                                <select aria-label="Breakdown metric" t-on-change="e => this.prefs.metric = e.target.value">
+                                    <t t-foreach="table.columns" t-as="col" t-key="col.key">
+                                        <option t-if="col.type !== 'text'" t-att-value="col.key"
+                                                t-att-selected="metric === col.key" t-esc="col.label"/>
+                                    </t>
+                                </select>
+                            </label>
+                            <button class="ep-control ep-icon-button" title="Switch line and bar chart" aria-label="Switch chart type"
+                                    t-on-click="() => this.prefs.kind = (this.prefs.kind || (this.table.dated ? 'line' : 'bar')) === 'line' ? 'bar' : 'line'">
+                                <i class="fa" t-att-class="(prefs.kind || (table.dated ? 'line' : 'bar')) === 'line' ? 'fa-bar-chart' : 'fa-line-chart'"/>
+                            </button>
+                            <button class="ep-control ep-icon-button" title="Expand or restore chart" aria-label="Expand or restore chart"
+                                    t-on-click="() => this.state.expanded = !this.state.expanded">
+                                <i class="fa" t-att-class="state.expanded ? 'fa-compress' : 'fa-expand'"/>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="ep-detail-chart" t-if="result.total">
+                        <canvas t-ref="graph" role="img" t-att-aria-label="table.title"/>
+                    </div>
+                    <div class="ep-empty" t-else="">No matching activity in this selection.</div>
+                </div>
+                <div class="ep-note" t-esc="props.section.note"/>
+                <div class="ep-grid-tools">
+                    <label class="ep-search">
+                        <i class="fa fa-search"/>
+                        <input type="search" aria-label="Search rows" placeholder="Search all rows…" t-att-value="prefs.query"
+                               t-on-input="(e) => {this.prefs.query = e.target.value; this.prefs.page = 1;}"/>
+                    </label>
+                    <span><b t-esc="result.total.toLocaleString('en-US')"/> results</span>
+                    <button class="ep-link" t-on-click="() => this.open()">Open records <i class="fa fa-external-link"/></button>
+                </div>
+                <div class="ep-table-scroll">
+                    <table class="ep-results">
+                        <thead>
+                            <tr>
+                                <th t-foreach="table.columns" t-as="col" t-key="col.key"
+                                    t-att-class="col.type === 'text' ? 'ep-text' : ''">
+                                    <button t-on-click="() => this.sort(col)">
+                                        <t t-esc="col.label"/>
+                                        <i class="fa" t-att-class="(prefs.sort || (table.dated ? 'name' : table.metric)) === col.key ? (prefs.asc ? 'fa-sort-asc' : 'fa-sort-desc') : 'fa-sort'"/>
+                                    </button>
+                                </th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr t-foreach="result.rows" t-as="row" t-key="row_index" t-on-click="() => this.open(row)">
+                                <td t-foreach="table.columns" t-as="col" t-key="col.key"
+                                    t-att-class="col.type === 'text' ? 'ep-text' : ''">
+                                    <button t-if="col.key === 'name'" t-esc="show(col.key, row[col.key])"/>
+                                    <span t-elif="col.key === 'status'" t-att-class="row.status === 'Healthy' ? 'ep-gain' : 'ep-loss'" t-esc="row.status"/>
+                                    <span t-else="" t-esc="show(col.key, row[col.key])"/>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <div class="ep-pager">
+                    <label>Rows
+                        <select aria-label="Rows per page" t-on-change="(e) => {this.prefs.size = +e.target.value; this.prefs.page = 1;}">
+                            <option t-foreach="[10,25,50,100]" t-as="n" t-key="n" t-att-selected="n === prefs.size" t-esc="n"/>
+                        </select>
+                    </label>
+                    <span>Page <t t-esc="result.current"/> of <t t-esc="result.pages"/></span>
+                    <button aria-label="First page" t-att-disabled="result.current === 1" t-on-click="() => this.prefs.page = 1"><i class="fa fa-angle-double-left"/></button>
+                    <button aria-label="Previous page" t-att-disabled="result.current === 1" t-on-click="() => this.prefs.page--"><i class="fa fa-angle-left"/></button>
+                    <button aria-label="Next page" t-att-disabled="result.current === result.pages" t-on-click="() => this.prefs.page++"><i class="fa fa-angle-right"/></button>
+                    <button aria-label="Last page" t-att-disabled="result.current === result.pages" t-on-click="() => this.prefs.page = result.pages"><i class="fa fa-angle-double-right"/></button>
+                </div>
+            </section>
+        </div>
+    </t>
+</templates>

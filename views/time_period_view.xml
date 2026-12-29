@@ -30,11 +30,11 @@
         <field name="model">time.period</field>
         <field name="arch" type="xml">
             <form>
-                <sheet>
+                <sheet class="ep_form ep_core">
                     <div class="oe_title">
                         <h1><field name="name"/></h1>
                     </div>
-                    <group>
+                    <group class="ep_panel">
                         <group string="Period">
                             <field name="grain"/>
                             <field name="period_index"/>
@@ -49,17 +49,17 @@
                             <field name="week_of_year"/>
                         </group>
                     </group>
-                    <notebook>
-                        <page string="Enterprise Pulse Data Context" name="enterprise_pulse_context">
-                            <group>
-                                <field name="source_dataset_id"/>
-                                <field name="source_record_id"/>
-                                <field name="is_active"/>
-                                <field name="create_date" readonly="1"/>
-                                <field name="write_date" readonly="1"/>
-                            </group>
-                        </page>
-                    </notebook>
+                    <group name="enterprise_pulse_context" class="ep_panel ep_metadata">
+                        <group string="Data source">
+                            <field name="source_dataset_id"/>
+                            <field name="source_record_id"/>
+                            <field name="is_active" string="Active" widget="boolean_toggle"/>
+                        </group>
+                        <group string="Record history">
+                            <field name="create_date" string="Created" readonly="1"/>
+                            <field name="write_date" string="Last updated" readonly="1"/>
+                        </group>
+                    </group>
                 </sheet>
             </form>
         </field>

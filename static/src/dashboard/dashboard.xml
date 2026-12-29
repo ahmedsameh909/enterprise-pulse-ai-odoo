@@ -1,0 +1,328 @@
+<?xml version="1.0" encoding="utf-8"?>
+<templates xml:space="preserve">
+    <t t-name="enterprise_pulse.Icon">
+        <svg class="ep-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+             stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path t-att-d="icons[icon]"/>
+        </svg>
+    </t>
+
+    <t t-name="enterprise_pulse.Dashboard">
+        <div class="o_action ep-dashboard" dir="ltr" t-att-class="{'ep-wide': state.wide}">
+            <div class="o_content" t-ref="body">
+                <main t-att-aria-busy="state.busy ? 'true' : 'false'">
+                    <t t-set="data" t-value="state.data"/>
+                    <header class="ep-head">
+                        <div class="ep-title">
+                            <span class="ep-logo">
+                                <t t-call="enterprise_pulse.Icon"><t t-set="icon" t-value="'pulse'"/></t>
+                            </span>
+                            <div>
+                                <h1 t-esc="title"/>
+                                <div class="ep-sub" t-if="state.tab === 'directory'">EnterprisePulse · Full record lists</div>
+                                <div class="ep-sub" t-elif="data">
+                                    <t t-esc="dateRange"/>
+                                    <span class="ep-sep"/>
+                                    <t t-esc="data.currency"/>
+                                </div>
+                                <div class="ep-sub" t-else="">EnterprisePulse</div>
+                            </div>
+                        </div>
+                        <fieldset t-if="data" class="ep-tools" t-att-disabled="state.busy">
+                            <button t-if="data.market_demo_admin and state.tab === 'overview'"
+                                    class="ep-control ep-demo" t-on-click="openMarketDemo">
+                                <i class="fa fa-database"/> Load Demo Market Data
+                            </button>
+                            <t t-if="state.tab !== 'directory'">
+                            <label class="ep-control ep-store">
+                                <t t-call="enterprise_pulse.Icon"><t t-set="icon" t-value="'store'"/></t>
+                                <span t-esc="warehouseName(warehouse)"/>
+                                <t t-call="enterprise_pulse.Icon"><t t-set="icon" t-value="'down'"/></t>
+                                <select aria-label="Warehouse" t-on-change="ev => this.load({ warehouse_id: +ev.target.value })">
+                                    <option value="0" t-att-selected="!data.warehouse_id">All warehouses</option>
+                                    <option t-foreach="data.warehouses" t-as="wh" t-key="wh.id" t-att-value="wh.id"
+                                            t-att-selected="wh.id === data.warehouse_id">
+                                        <t t-esc="warehouseName(wh)"/> (<t t-esc="wh.code"/>)
+                                    </option>
+                                </select>
+                            </label>
+                            <label class="ep-control" title="Rolling periods end on the latest confirmed sale date">
+                                <t t-call="enterprise_pulse.Icon"><t t-set="icon" t-value="'calendar'"/></t>
+                                <span t-esc="state.editDates ? 'Custom dates' : periods.find(p => p[0] === data.period)[1]"/>
+                                <select aria-label="Period" t-on-change="changePeriod">
+                                    <option t-foreach="periods" t-as="item" t-key="item[0]" t-att-value="item[0]"
+                                        t-att-selected="item[0] === (state.editDates ? 'custom' : data.period)" t-esc="item[1]"/>
+                                </select>
+                                <t t-call="enterprise_pulse.Icon"><t t-set="icon" t-value="'down'"/></t>
+                            </label>
+                            <button t-if="data.period === 'custom' and !state.editDates" class="ep-control"
+                                    t-on-click="() => this.state.editDates = true">Edit dates</button>
+                            <button class="ep-control ep-refresh" title="Refresh dashboard" aria-label="Refresh dashboard"
+                                    t-on-click="() => this.load()">
+                                <t t-call="enterprise_pulse.Icon"><t t-set="icon" t-value="'refresh'"/></t>
+                            </button>
+                            </t>
+                            <button class="ep-control ep-refresh" t-on-click="() => this.state.wide = !this.state.wide"
+                                    t-att-title="state.wide ? 'Exit full screen' : 'Full screen'" aria-label="Toggle full screen">
+                                <i class="fa" t-att-class="state.wide ? 'fa-compress' : 'fa-expand'"/>
+                            </button>
+                            <button t-if="canExport and state.tab !== 'directory'" class="ep-control ep-primary" t-on-click="exportReport"
+                                    t-att-disabled="state.tab !== 'overview' and !state.reports[state.tab]"
+                                    t-att-title="state.tab === 'overview' ? 'Download daily sales as CSV' : 'Download all matching rows as CSV'">
+                                <t t-call="enterprise_pulse.Icon"><t t-set="icon" t-value="'download'"/></t>
+                                Export
+                            </button>
+                        </fieldset>
+                    </header>
+                    <form class="ep-dates" t-if="state.editDates and state.tab !== 'directory'"
+                          t-on-submit.prevent="() => this.load({ period: 'custom', start: this.state.start, end: this.state.end })">
+                        <label>From <input class="ep-control" type="date" t-model="state.start" required="required"/></label>
+                        <label>To <input class="ep-control" type="date" t-model="state.end" t-att-min="state.start" required="required"/></label>
+                        <button type="button" class="ep-control" t-on-click="() => this.state.editDates = false">Cancel</button>
+                        <button class="ep-control ep-primary" t-att-disabled="state.busy">Apply</button>
+                    </form>
+                    <div class="ep-error" t-if="state.error" role="alert">
+                        <span t-esc="state.error"/>
+                        <button class="ep-control" t-on-click="() => this.load()">Retry</button>
+                    </div>
+                    <div t-if="state.busy and !data" class="ep-loading" role="status">
+                        <i class="fa fa-circle-o-notch fa-spin"/> Loading sales and stock…
+                    </div>
+                    <div t-if="data" class="ep-body">
+                        <nav class="ep-tabs" aria-label="Dashboard sections">
+                            <button t-foreach="tabs" t-as="tab" t-key="tab.key" t-att-data-tab="tab.key"
+                                    t-att-aria-pressed="state.tab === tab.key ? 'true' : 'false'"
+                                    t-on-click="() => this.switchTab(tab.key)">
+                                <i t-attf-class="fa fa-{{tab.icon}}"/>
+                                <t t-esc="tab.label"/>
+                            </button>
+                        </nav>
+                        <div class="ep-error" t-if="sectionError" role="alert">
+                            <span t-esc="sectionError"/>
+                            <button class="ep-control" t-on-click="() => this.switchTab(this.state.tab)">Retry</button>
+                        </div>
+                        <t t-if="state.tab === 'directory'" t-call="enterprise_pulse.Directory"/>
+                        <t t-elif="state.tab !== 'overview'">
+                            <PulseExplorer t-if="state.reports[state.tab]" t-key="state.tab"
+                                section="state.reports[state.tab]" prefs="state.prefs[state.tab]"
+                                format="format" open.bind="openRecords" filename="filename"
+                                canExport="canExport" exportSignal="state.exportSignal"/>
+                            <div t-elif="!sectionError" class="ep-loading" role="status">
+                                <i class="fa fa-circle-o-notch fa-spin"/> Loading records…
+                            </div>
+                        </t>
+                        <t t-else="">
+                        <div class="ep-cards">
+                            <button t-foreach="data.summary.cards" t-as="card" t-key="card.key"
+                                    t-attf-class="ep-panel ep-card ep-{{card.key}}"
+                                    t-on-click="() => card.key === 'profit' ? this.openItems() : this.openOrders()"
+                                    t-att-title="card.label + ' · Previous period ' + format(card.before, card.key)">
+                                <span class="ep-card-label">
+                                    <span class="ep-badge">
+                                        <t t-call="enterprise_pulse.Icon"><t t-set="icon" t-value="card.icon"/></t>
+                                    </span>
+                                    <t t-esc="card.label"/>
+                                    <t t-call="enterprise_pulse.Icon"><t t-set="icon" t-value="'open'"/></t>
+                                </span>
+                                <strong t-esc="format(card.value, card.key)"/>
+                                <span class="ep-change">
+                                    <t t-if="card.change !== null">
+                                        <span t-att-class="card.change >= 0 ? 'ep-gain' : 'ep-loss'">
+                                            <t t-esc="card.change >= 0 ? '↗' : '↘'"/>
+                                            <t t-esc="Math.abs(card.change).toFixed(1)"/>%
+                                        </span>
+                                        vs prior
+                                    </t>
+                                    <t t-else="">No prior baseline</t>
+                                </span>
+                                <svg class="ep-spark" viewBox="0 0 100 48" preserveAspectRatio="none" aria-hidden="true">
+                                    <defs>
+                                        <linearGradient t-attf-id="ep-{{card.key}}" x1="0" y1="0" x2="0" y2="1">
+                                            <stop offset="0%" stop-color="currentColor" stop-opacity=".26"/>
+                                            <stop offset="100%" stop-color="currentColor" stop-opacity="0"/>
+                                        </linearGradient>
+                                    </defs>
+                                    <path t-att-d="card.path + ' L100 48 H0 Z'" t-attf-fill="url(#ep-{{card.key}})"/>
+                                    <path t-att-d="card.path" stroke="currentColor" stroke-width="2"
+                                          fill="none" vector-effect="non-scaling-stroke" stroke-linecap="round"/>
+                                </svg>
+                            </button>
+                        </div>
+                        <div class="ep-strip ep-panel">
+                            <button t-on-click="() => this.switchTab('products')">
+                                <i class="fa fa-cubes"/><span>Units sold<strong t-esc="number(data.units)"/></span>
+                            </button>
+                            <button t-on-click="() => this.openItems()">
+                                <i class="fa fa-tags"/><span>Discounts<strong t-esc="format(data.discounts)"/></span>
+                            </button>
+                            <button t-on-click="() => this.openItems()">
+                                <i class="fa fa-calculator"/><span>Cost of sales<strong t-esc="format(data.cost)"/></span>
+                            </button>
+                            <button t-on-click="() => this.switchTab('products', 'departments')">
+                                <i class="fa fa-pie-chart"/><span>Gross margin<strong t-esc="data.summary.now.total.revenue ? (100 * data.summary.now.total.profit / data.summary.now.total.revenue).toFixed(2) + '%' : '—'"/></span>
+                            </button>
+                            <button t-on-click="() => this.openReturned()">
+                                <i class="fa fa-undo"/><span>Units returned<strong t-esc="number(data.returned)"/></span>
+                            </button>
+                        </div>
+                        <div class="ep-grid">
+                            <section class="ep-panel ep-performance" t-att-class="{'ep-enlarged': state.expanded}">
+                                <div class="ep-panel-head">
+                                    <h2>Sales performance</h2>
+                                    <div class="ep-inline">
+                                    <label class="ep-control ep-compact">
+                                        <span t-esc="metrics.find(m => m.key === state.metric).label"/>
+                                        <select aria-label="Chart metric" t-model="state.metric">
+                                            <option t-foreach="metrics" t-as="m" t-key="m.key" t-att-value="m.key" t-esc="m.label"/>
+                                        </select>
+                                        <t t-call="enterprise_pulse.Icon"><t t-set="icon" t-value="'down'"/></t>
+                                    </label>
+                                    <button class="ep-control ep-icon-button" aria-label="Switch chart type" title="Switch line and bar chart"
+                                            t-on-click="() => this.state.bars = !this.state.bars">
+                                        <i class="fa" t-att-class="state.bars ? 'fa-line-chart' : 'fa-bar-chart'"/>
+                                    </button>
+                                    <button class="ep-control ep-icon-button" aria-label="Expand or restore chart" title="Expand or restore chart"
+                                            t-on-click="() => this.state.expanded = !this.state.expanded">
+                                        <i class="fa" t-att-class="state.expanded ? 'fa-compress' : 'fa-expand'"/>
+                                    </button>
+                                    </div>
+                                </div>
+                                <div class="ep-legend">
+                                    <span><i/>Selected period</span>
+                                    <span t-if="data.summary.prior.total.orders"
+                                          t-att-title="shortDate(data.previous) + ' – ' + shortDate(data.summary.prior.points.at(-1).last)">
+                                        <i/>Previous period
+                                    </span>
+                                    <span class="ep-interval" t-esc="({day: 'Daily', week: 'Weekly', month: 'Monthly'})[data.summary.interval]"/>
+                                </div>
+                                <div class="ep-plot" t-if="data.summary.now.total.orders">
+                                    <canvas t-ref="chart" role="img" aria-label="Sales trend compared with the previous period"/>
+                                </div>
+                                <div t-else="" class="ep-empty">No confirmed sales for these dates and warehouse.</div>
+                            </section>
+                            <t t-call="enterprise_pulse.Channels"/>
+                            <t t-call="enterprise_pulse.Products"/>
+                            <t t-call="enterprise_pulse.Inventory"/>
+                        </div>
+                        <t t-call="enterprise_pulse.Operations"/>
+                        <footer>
+                            Confirmed orders in <t t-esc="data.currency"/> · Revenue excludes tax ·
+                            Rolling periods end on the last sale date · Returned units follow the original sale date
+                        </footer>
+                        </t>
+                    </div>
+                </main>
+            </div>
+        </div>
+    </t>
+
+    <t t-name="enterprise_pulse.Channels">
+        <t t-set="mix" t-value="data.mixes[state.mix]"/>
+        <section class="ep-panel ep-channels">
+            <div class="ep-panel-head">
+                <h2>Sales channels</h2>
+                <label class="ep-control ep-compact">
+                    <span t-esc="state.mix === 'orders' ? 'Orders' : 'Revenue'"/>
+                    <select aria-label="Channel metric" t-model="state.mix">
+                        <option value="orders">Orders</option>
+                        <option value="revenue">Revenue</option>
+                    </select>
+                    <t t-call="enterprise_pulse.Icon"><t t-set="icon" t-value="'down'"/></t>
+                </label>
+            </div>
+            <t t-if="mix.slices.length">
+                <div class="ep-donut">
+                    <svg viewBox="0 0 120 120" aria-hidden="true">
+                        <circle t-foreach="mix.slices" t-as="part" t-key="part_index"
+                                transform="rotate(-90 60 60)" r="51" cx="60" cy="60" fill="none" pathLength="100"
+                                t-att-stroke="part.color" stroke-width="15" t-att-stroke-dasharray="part.arc"
+                                t-att-stroke-dashoffset="part.offset"
+                                t-on-click="() => this.openOrders(part)">
+                            <title><t t-esc="part.name || 'Unspecified'"/> · <t t-esc="part.share.toFixed(1)"/>%</title>
+                        </circle>
+                    </svg>
+                    <div>
+                        <strong t-esc="format(mix.total, state.mix, state.mix === 'revenue')"/>
+                        <span t-esc="state.mix === 'orders' ? 'Total orders' : 'Revenue'"/>
+                    </div>
+                </div>
+                <div class="ep-breakdown">
+                    <button t-foreach="mix.slices" t-as="part" t-key="part_index" t-on-click="() => this.openOrders(part)">
+                        <i t-attf-style="background:{{part.color}}"/>
+                        <span t-esc="part.name || 'Unspecified'"/>
+                        <b t-esc="format(part[state.mix], state.mix)"/>
+                        <small><t t-esc="part.share.toFixed(1)"/>%</small>
+                    </button>
+                </div>
+            </t>
+            <div t-else="" class="ep-empty">No channel activity.</div>
+        </section>
+    </t>
+
+    <t t-name="enterprise_pulse.Products">
+        <section class="ep-panel ep-products">
+            <div class="ep-panel-head">
+                <h2>Top products</h2>
+                <button class="ep-link" t-on-click="() => this.switchTab('products')">All products
+                    <t t-call="enterprise_pulse.Icon"><t t-set="icon" t-value="'right'"/></t>
+                </button>
+            </div>
+            <table t-if="data.products.length">
+                <thead>
+                    <tr><th>Product</th><th>Units sold</th><th>Revenue ↓</th><th>Margin</th></tr>
+                </thead>
+                <tbody>
+                    <tr t-foreach="data.products" t-as="item" t-key="item.id" t-on-click="() => this.openItems(item)">
+                        <td>
+                            <button>
+                                <span class="ep-rank" t-esc="item_index + 1"/>
+                                <span><b t-esc="item.name"/><small t-esc="item.code || ''"/></span>
+                            </button>
+                        </td>
+                        <td t-esc="number(item.units)"/>
+                        <td><b t-esc="format(item.revenue)"/></td>
+                        <td><span t-att-class="item.profit >= 0 ? 'ep-gain' : 'ep-loss'"
+                                  t-esc="item.revenue ? (item.profit / item.revenue * 100).toFixed(1) + '%' : '—'"/></td>
+                    </tr>
+                </tbody>
+            </table>
+            <div class="ep-empty" t-else="">No products sold.</div>
+        </section>
+    </t>
+
+    <t t-name="enterprise_pulse.Inventory">
+        <t t-set="stock" t-value="data.inventory"/>
+        <section class="ep-panel ep-stock">
+            <div class="ep-panel-head">
+                <h2>Inventory health</h2>
+                <button class="ep-link" t-if="stock" t-on-click="() => this.switchTab('inventory')">Stock details
+                    <t t-call="enterprise_pulse.Icon"><t t-set="icon" t-value="'right'"/></t>
+                </button>
+            </div>
+            <t t-if="stock">
+                <div class="ep-stock-qty">
+                    <span class="ep-badge"><t t-call="enterprise_pulse.Icon"><t t-set="icon" t-value="'box'"/></t></span>
+                    <div><strong t-esc="number(stock.available)"/><span>Available units</span></div>
+                </div>
+                <div class="ep-track">
+                    <i t-foreach="stockRows" t-as="row" t-key="row.label"
+                       t-attf-style="background:{{row.color}};width:{{100 * row.count / stock.total}}%"/>
+                </div>
+                <div class="ep-breakdown">
+                    <button t-foreach="stockRows" t-as="row" t-key="row.label" t-on-click="() => this.openStock(row)">
+                        <i t-attf-style="background:{{row.color}}"/>
+                        <span t-esc="row.label"/>
+                        <b t-esc="number(row.count)"/>
+                        <small><t t-esc="(100 * row.count / stock.total).toFixed(1)"/>%</small>
+                    </button>
+                </div>
+                <div class="ep-stock-note">
+                    <t t-esc="number(stock.total)"/> stock records ·
+                    <t t-if="stock.first !== stock.last"><t t-esc="shortDate(stock.first)"/> – </t>
+                    <t t-esc="shortDate(stock.last)"/>
+                </div>
+            </t>
+            <div class="ep-empty" t-else="">No stock snapshot available by this date.</div>
+        </section>
+    </t>
+</templates>

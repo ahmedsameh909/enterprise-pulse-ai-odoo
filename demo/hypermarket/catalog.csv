@@ -1,0 +1,121 @@
+department|family|assortment|pack|kg|price_usd|restock_days
+Fruit|Apples & Pears|Red Apples,Green Apples,Yellow Apples,Pears,Fuji Apples|500 g,1 kg|0.5|1.50|3
+Fruit|Citrus Fruit|Baladi Oranges,Mandarins,Lemons,Limes,Grapefruit|500 g,1 kg|0.5|0.95|3
+Fruit|Tropical Fruit|Bananas,Mangoes,Pineapples,Papayas,Kiwis|500 g,1 kg|0.5|1.95|3
+Fruit|Grapes & Berries|Red Grapes,White Grapes,Strawberries,Blueberries,Blackberries|250 g,500 g|0.25|2.50|2
+Fruit|Dates & Figs|Sukkari Dates,Medjool Dates,Saidi Dates,Dried Figs,Fresh Dates|250 g,500 g|0.25|2.80|14
+Vegetables|Salad Vegetables|Tomatoes,Cucumbers,Mixed Bell Peppers,Green Bell Peppers,Cherry Tomatoes|500 g,1 kg|0.5|0.85|2
+Vegetables|Root Vegetables|Potatoes,Sweet Potatoes,Carrots,Beets,Red Onions|1 kg,2 kg|1|1.10|4
+Vegetables|Fresh Greens|Arugula,Lettuce,Spinach,Parsley,Fresh Cilantro|100 g,200 g|0.1|0.65|2
+Vegetables|Cooking Vegetables|Zucchini,Eggplant,Green Beans,Okra,Green Peas|500 g,1 kg|0.5|1.20|3
+Vegetables|Prepared Vegetables|Soup Vegetable Mix,Stir-Fry Vegetable Mix,Mixed Salad,Shredded Cabbage,Broccoli Florets|300 g,600 g|0.3|1.85|2
+Meat & Fish|Beef & Veal|Ground Beef,Veal Cubes,Beef Steak,Beef Kofta,Beef Cutlets|500 g,1 kg|0.5|6.90|3
+Meat & Fish|Poultry|Chicken Breasts,Chicken Thighs,Chicken Drumsticks,Chicken Wings,Shish Tawook|500 g,1 kg|0.5|3.10|2
+Meat & Fish|Fresh Fish|Tilapia Fillets,Cleaned Mullet,Sea Bass,Sea Bream,Salmon Slices|500 g,1 kg|0.5|5.40|2
+Meat & Fish|Seafood|Peeled Shrimp,Crab,Calamari Rings,Mussels,Seafood Mix|250 g,500 g|0.25|4.80|2
+Meat & Fish|Cold Cuts|Roast Beef,Basturma,Smoked Turkey,Chicken Luncheon Meat,Beef Salami|150 g,300 g|0.15|2.75|7
+Dairy & Eggs|Milk|Whole Milk,Low-Fat Milk,Skim Milk,Lactose-Free Milk,Organic Milk|1 L,2 L|1|1.60|4
+Dairy & Eggs|Yogurt|Plain Yogurt,Greek Yogurt,Strawberry Yogurt,Mango Yogurt,Light Yogurt|150 g,300 g|0.15|0.75|4
+Dairy & Eggs|Cheese|White Cheese,Cheddar Cheese,Cottage Cheese,Roumy Cheese,Mozzarella|250 g,500 g|0.25|2.40|7
+Dairy & Eggs|Butter & Cream|Natural Butter,Unsalted Butter,Clotted Cream,Cooking Cream,Whipping Cream|200 g,400 g|0.2|2.90|7
+Dairy & Eggs|Eggs|White Eggs,Brown Eggs,Baladi Eggs,Organic Eggs,Large Eggs|6 eggs,12 eggs|0.36|1.35|7
+Bakery|Bread|Baladi Bread,Pita Bread,Fino Rolls,Bran Bread,Burger Buns|4 pcs,8 pcs|0.3|0.95|1
+Bakery|Sliced Bread|Sliced White Bread,Sliced Brown Bread,Multigrain Bread,Oat Bread,Sliced Bran Bread|250 g,500 g|0.25|1.45|3
+Bakery|Pastries|Plain Croissants,Cheese Croissants,Puff Pastries,Apple Danish,Brioche|2 pcs,4 pcs|0.16|1.80|1
+Bakery|Cakes|Chocolate Cake,Vanilla Cake,Orange Cake,Muffins,Brownies|200 g,400 g|0.2|2.20|3
+Bakery|Rusks & Biscuits|Breadsticks,Sesame Buns,Shoreek Rolls,Bakery Biscuits,Anise Cookies|250 g,500 g|0.25|1.75|7
+Dry Groceries|Rice|Egyptian Rice,Basmati Rice,Brown Rice,Jasmine Rice,Long-Grain Rice|1 kg,2 kg|1|1.90|14
+Dry Groceries|Pasta|Penne,Spaghetti,Pasta Shells,Fusilli,Orzo|400 g,800 g|0.4|0.90|14
+Dry Groceries|Pulses|Yellow Lentils,Black Lentils,Dried Fava Beans,Chickpeas,White Beans|500 g,1 kg|0.5|1.55|14
+Dry Groceries|Flour & Baking Ingredients|White Flour,Whole Wheat Flour,Corn Flour,Semolina,Cornstarch|500 g,1 kg|0.5|1.05|14
+Dry Groceries|Sugar & Sweeteners|White Sugar,Brown Sugar,Powdered Sugar,Sugar Cubes,Cane Sugar|500 g,1 kg|0.5|1.20|14
+Canned Goods|Canned Fish|Chunk Tuna,Flaked Tuna,Sardines in Oil,Canned Mackerel,Tuna in Water|140 g,280 g|0.14|1.85|14
+Canned Goods|Canned Beans & Pulses|Plain Fava Beans,Seasoned Fava Beans,Ready-to-Eat Chickpeas,Red Kidney Beans,Canned Black-Eyed Peas|400 g,800 g|0.4|1.10|14
+Canned Goods|Canned Vegetables|Sweet Corn,Sliced Mushrooms,Canned Peas,Peeled Tomatoes,Canned Artichokes|250 g,500 g|0.25|1.40|14
+Canned Goods|Pickles & Olives|Green Olives,Black Olives,Pickled Cucumbers,Safflower Pickled Lemons,Mixed Pickles|350 g,700 g|0.35|1.75|14
+Canned Goods|Canned Fruit|Pineapple Slices,Canned Peaches,Fruit Cocktail,Canned Pears,Canned Apricots|300 g,600 g|0.3|2.10|14
+Oils & Spices|Cooking Oils|Corn Oil,Sunflower Oil,Olive Oil,Canola Oil,Blended Cooking Oil|500 mL,1 L|0.46|2.45|14
+Oils & Spices|Ghee|Traditional Ghee,Vegetable Ghee,Cow Milk Ghee,Buffalo Milk Ghee,Cooking Ghee|400 g,800 g|0.4|3.80|14
+Oils & Spices|Sauces|Ketchup,Mayonnaise,Mustard,Barbecue Sauce,Hot Sauce|250 mL,500 mL|0.25|1.60|14
+Oils & Spices|Spices|Cumin,Black Pepper,Turmeric,Cinnamon,Mixed Spices|50 g,100 g|0.05|0.95|21
+Oils & Spices|Seasonings & Marinades|Chicken Marinade,Meat Marinade,Fish Marinade,Salad Dressing,Grill Seasoning|75 g,150 g|0.075|1.25|21
+Snacks|Potato Chips|Salted Potato Chips,Cheese Potato Chips,Vinegar Potato Chips,Chili Potato Chips,Barbecue Potato Chips|70 g,140 g|0.07|0.80|7
+Snacks|Corn Snacks|Cheese Corn Puffs,Spicy Corn Puffs,Tortilla Chips,Pizza Snacks,Smoked Corn Snacks|60 g,120 g|0.06|0.70|7
+Snacks|Roasted Nuts|Roasted Almonds,Roasted Pistachios,Roasted Cashews,Roasted Hazelnuts,Mixed Nuts|100 g,200 g|0.1|3.60|14
+Snacks|Seeds & Roasted Snacks|Pumpkin Seeds,Sunflower Seeds,Watermelon Seeds,Roasted Peanuts,Roasted Chickpeas|150 g,300 g|0.15|1.40|14
+Snacks|Popcorn|Salted Popcorn,Caramel Popcorn,Butter Popcorn,Cheese Popcorn,Spicy Popcorn|80 g,160 g|0.08|1.15|7
+Sweets|Chocolate|Milk Chocolate,Dark Chocolate,Hazelnut Chocolate,White Chocolate,Almond Chocolate|50 g,100 g|0.05|1.35|14
+Sweets|Biscuits|Plain Biscuits,Oat Biscuits,Cocoa Biscuits,Milk Biscuits,Date Biscuits|125 g,250 g|0.125|0.95|14
+Sweets|Wafers|Vanilla Wafers,Chocolate Wafers,Strawberry Wafers,Hazelnut Wafers,Caramel Wafers|60 g,120 g|0.06|0.80|14
+Sweets|Candy|Fruit Candy,Mints,Jelly Candy,Marshmallows,Toffee|100 g,200 g|0.1|1.10|14
+Sweets|Middle Eastern Sweets|Basbousa,Kunafa,Baklava,Ghorayeba Cookies,Maamoul Cookies|250 g,500 g|0.25|3.30|4
+Cold Drinks|Water|Spring Water,Mineral Water,Sparkling Water,Lemon Water,Fruit-Flavored Water|600 mL,1.2 L|0.6|0.55|5
+Cold Drinks|Juice|Mango Juice,Orange Juice,Apple Juice,Pineapple Juice,Guava Juice|500 mL,1 L|0.5|1.35|7
+Cold Drinks|Soft Drinks|Lemon Soda,Orange Soda,Cola,Sugar-Free Cola,Apple Soda|330 mL,660 mL|0.33|0.90|7
+Cold Drinks|Flavored Milk|Strawberry Milk,Banana Milk,Chocolate Milk,Cultured Milk,Date Milk|250 mL,500 mL|0.25|0.95|4
+Cold Drinks|Iced Tea|Peach Iced Tea,Lemon Iced Tea,Berry Iced Tea,Mint Iced Tea,Mango Iced Tea|300 mL,600 mL|0.3|1.25|7
+Hot Drinks|Ground Coffee|Plain Ground Coffee,Spiced Ground Coffee,Dark Roast Coffee,Medium Roast Coffee,Light Roast Coffee|250 g,500 g|0.25|4.50|14
+Hot Drinks|Instant Coffee|Instant Coffee,Cappuccino,Mocha,Latte,Hazelnut Coffee|100 g,200 g|0.1|3.95|14
+Hot Drinks|Tea|Black Tea,Green Tea,Mint Tea,Jasmine Tea,Strong Black Tea|25 tea bags,50 tea bags|0.05|1.75|14
+Hot Drinks|Herbal Tea|Anise Tea,Chamomile Tea,Peppermint Tea,Hibiscus Tea,Ginger Cinnamon Tea|20 tea bags,40 tea bags|0.04|1.25|14
+Hot Drinks|Powdered Drink Mixes|Cocoa Powder,Sahlab Mix,Barley Drink Mix,Cinnamon Milk Mix,Hot Chocolate Mix|150 g,300 g|0.15|2.45|14
+Frozen Foods|Frozen Vegetables|Frozen Molokhia,Frozen Peas,Frozen Okra,Frozen Green Beans,Frozen Mixed Vegetables|400 g,800 g|0.4|1.45|10
+Frozen Foods|Frozen Potatoes|Shoestring Fries,Potato Wedges,Crinkle-Cut Fries,Seasoned Fries,Potato Balls|500 g,1 kg|0.5|2.10|10
+Frozen Foods|Frozen Poultry|Chicken Nuggets,Chicken Strips,Chicken Burgers,Breaded Chicken Cutlets,Frozen Marinated Chicken|400 g,800 g|0.4|3.75|10
+Frozen Foods|Frozen Meals|Cheese Pizza,Vegetable Pizza,Cheese Samosas,Frozen Kofta,Lasagna|300 g,600 g|0.3|3.15|10
+Frozen Foods|Ice Cream|Vanilla Ice Cream,Chocolate Ice Cream,Mango Ice Cream,Berry Ice Cream,Pistachio Ice Cream|250 mL,500 mL|0.19|2.30|7
+Breakfast|Breakfast Cereal|Corn Flakes,Chocolate Flakes,Honey Flakes,Granola,Whole Grain Cereal|250 g,500 g|0.25|2.75|14
+Breakfast|Oats|Whole Grain Oats,Quick Oats,Fruit Oatmeal,Honey Oatmeal,Cinnamon Oatmeal|300 g,600 g|0.3|2.65|14
+Breakfast|Honey|Citrus Blossom Honey,Clover Honey,Wildflower Honey,Mountain Honey,Sidr Honey|250 g,500 g|0.25|4.25|21
+Breakfast|Jam|Strawberry Jam,Fig Jam,Apricot Jam,Berry Jam,Orange Marmalade|200 g,400 g|0.2|1.95|14
+Breakfast|Spreads|Peanut Butter,Almond Butter,Hazelnut Spread,Tahini,Halva|250 g,500 g|0.25|3.05|14
+Cleaning Supplies|Laundry Detergent|Machine Laundry Powder,Hand Wash Laundry Powder,Laundry Powder for Colors,Laundry Powder for Whites,Sensitive Skin Laundry Powder|1 kg,2 kg|1|3.75|21
+Cleaning Supplies|Dishwashing|Lemon Dish Soap,Apple Dish Soap,Mint Dish Soap,Dishwasher Gel,Dishwasher Rinse Aid|500 mL,1 L|0.5|1.80|14
+Cleaning Supplies|Household Cleaners|Floor Cleaner,Glass Cleaner,Kitchen Cleaner,Bathroom Cleaner,Surface Cleaner|500 mL,1 L|0.5|2.00|14
+Cleaning Supplies|Fabric Care|Lavender Fabric Softener,Rose Fabric Softener,Baby Fabric Softener,Fresh Breeze Fabric Softener,Cotton Fresh Fabric Softener|1 L,2 L|1|3.10|21
+Cleaning Supplies|Sponges & Cloths|Dish Sponge,Soft Scrub Pad,Kitchen Cloth,Microfiber Cloth,Heavy-Duty Scrub Pad|3 pcs,6 pcs|0.08|1.25|21
+Paper & Packaging|Tissues & Napkins|Facial Tissues,Pocket Tissues,Table Napkins,Soft Tissues,Scented Tissues|100 sheets,200 sheets|0.15|1.20|14
+Paper & Packaging|Paper Rolls|Paper Towels,Toilet Paper,Thick Paper Towels,Cleaning Roll,Soft Toilet Paper|4 rolls,8 rolls|0.45|3.40|14
+Paper & Packaging|Storage Bags|Refrigerator Bags,Freezer Bags,Sandwich Bags,Zip-Top Bags,Food Storage Bags|20 bags,40 bags|0.1|1.50|21
+Paper & Packaging|Food Wrap|Aluminum Foil,Greaseproof Paper,Plastic Wrap,Baking Paper,Wax Paper|10 m,20 m|0.15|1.85|21
+Paper & Packaging|Disposable Tableware|Paper Cups,Paper Plates,Wooden Spoons,Wooden Forks,Cardboard Plates|12 pcs,24 pcs|0.18|1.90|21
+Personal Care|Shower Gel|Lemon Shower Gel,Rose Shower Gel,Aloe Vera Shower Gel,Honey Shower Gel,Lavender Shower Gel|250 mL,500 mL|0.25|2.55|21
+Personal Care|Bar Soap|Olive Oil Soap,Rose Soap,Glycerin Soap,Honey Soap,Baby Soap|2 pcs,4 pcs|0.18|1.50|21
+Personal Care|Hand Wash|Lemon Hand Wash,Rose Hand Wash,Apple Hand Wash,Mint Hand Wash,Honey Hand Wash|250 mL,500 mL|0.25|1.95|21
+Personal Care|Skin Moisturizers|Hand Cream,Body Lotion,Aloe Vera Moisturizer,Coconut Cream,Almond Moisturizer|100 mL,200 mL|0.1|3.90|21
+Personal Care|Cotton Products|Absorbent Cotton,Cotton Rounds,Cotton Squares,Cosmetic Cotton,Soft Cotton|50 g,100 g|0.05|1.20|21
+Hair & Oral Care|Shampoo|Dry Hair Shampoo,Oily Hair Shampoo,Daily Shampoo,Kids Shampoo,Argan Oil Shampoo|200 mL,400 mL|0.2|3.20|21
+Hair & Oral Care|Conditioner|Aloe Vera Conditioner,Argan Oil Conditioner,Honey Conditioner,Coconut Conditioner,Curly Hair Conditioner|200 mL,400 mL|0.2|3.40|21
+Hair & Oral Care|Hair Styling|Hair Cream,Hair Gel,Hair Oil,Hair Serum,Hair Mask|100 mL,200 mL|0.1|3.10|21
+Hair & Oral Care|Toothpaste|Mint Toothpaste,Fruit Toothpaste,Kids Toothpaste,Herbal Toothpaste,Regular Toothpaste|75 mL,150 mL|0.075|1.95|21
+Hair & Oral Care|Toothbrushes|Soft Toothbrush,Medium Toothbrush,Compact Toothbrush,Kids Toothbrush,Travel Toothbrush|1 pc,2 pcs|0.025|1.85|21
+Baby Care|Diapers|Size 1 Diapers,Size 2 Diapers,Size 3 Diapers,Size 4 Diapers,Size 5 Diapers|24 pcs,48 pcs|0.65|7.50|10
+Baby Care|Baby Wipes|Water-Based Baby Wipes,Cotton Baby Wipes,Aloe Vera Baby Wipes,Sensitive Baby Wipes,Travel Baby Wipes|40 wipes,80 wipes|0.25|1.75|14
+Baby Care|Baby Feeding|Baby Bottle,Baby Plate,Baby Cup,Baby Spoon,Baby Lunch Box|1 pc,2 pcs|0.12|3.25|30
+Baby Care|Baby Textiles|Baby Bib,Baby Towel,Baby Socks,Baby Hat,Baby Mat|1 pc,2 pcs|0.15|3.90|30
+Baby Care|Baby Toiletries|Baby Oil,Baby Lotion,Baby Wash,Baby Gel,Baby Cream|100 mL,200 mL|0.1|3.50|21
+Pet Supplies|Dry Cat Food|Chicken Cat Food,Fish Cat Food,Beef Cat Food,Kitten Food,Mixed Cat Food|500 g,1 kg|0.5|3.90|14
+Pet Supplies|Dry Dog Food|Chicken Dog Food,Beef Dog Food,Rice Dog Food,Puppy Food,Vegetable Dog Food|1 kg,2 kg|1|5.75|14
+Pet Supplies|Wet Pet Food|Canned Tuna Cat Food,Canned Chicken Cat Food,Canned Beef Dog Food,Canned Chicken Dog Food,Canned Salmon Cat Food|100 g,200 g|0.1|1.40|14
+Pet Supplies|Pet Care|Cat Litter,Apple-Scented Cat Litter,Lavender Cat Litter,Plant-Based Cat Litter,Clumping Cat Litter|2 kg,4 kg|2|4.20|21
+Pet Supplies|Pet Toys|Cat Ball,Dog Ball,Rope Toy,Rubber Toy,Feather Toy|1 pc,2 pcs|0.09|2.15|30
+Kitchenware|Cups & Glasses|Drinking Glass,Ceramic Mug,Juice Glass,Tea Glass,Coffee Cup|3 pcs,6 pcs|0.65|5.25|30
+Kitchenware|Plates & Bowls|Dinner Plate,Soup Bowl,Salad Plate,Dessert Plate,Serving Platter|2 pcs,4 pcs|0.7|6.50|30
+Kitchenware|Food Containers|Square Food Container,Round Food Container,Spice Jar,Cereal Container,Refrigerator Container|2 pcs,4 pcs|0.25|3.75|30
+Kitchenware|Baking Tools|Cake Pan,Oven Tray,Silicone Mold,Hand Whisk,Pastry Brush|1 pc,2 pcs|0.32|5.40|30
+Kitchenware|Serving Utensils|Serving Spoon,Ladle,Strainer,Salad Tongs,Spatula|1 pc,2 pcs|0.12|2.80|30
+Home & Linens|Towels|Face Towel,Hand Towel,Bath Towel,Sports Towel,Beach Towel|1 pc,2 pcs|0.32|4.95|30
+Home & Linens|Bedding|Pillowcase,Cotton Sheet,Pillow Cover,Mattress Protector,Light Blanket|1 pc,2 pcs|0.55|9.90|30
+Home & Linens|Clothing Storage|Clothes Hanger,Clothespin,Garment Bag,Drawer Organizer,Shoe Organizer|2 pcs,4 pcs|0.22|3.10|30
+Home & Linens|Home Decor|Decorative Cushion,Tablecloth,Fabric Basket,Short Curtain,Chair Cover|1 pc,2 pcs|0.35|7.50|30
+Home & Linens|Bathroom Accessories|Soap Dish,Toothbrush Cup,Small Basket,Bathroom Organizer,Towel Hook|1 pc,2 pcs|0.2|3.75|30
+School Supplies|Notebooks|Arabic Exercise Book,English Exercise Book,Sketchbook,Graph Paper Notebook,Notebook|3 books,6 books|0.3|2.10|21
+School Supplies|Pens & Pencils|Blue Pen,Black Pen,Red Pen,Pencil,Whiteboard Marker|3 pens,6 pens|0.05|1.15|21
+School Supplies|Art Supplies|Colored Pencils,Crayons,Felt-Tip Markers,Watercolors,Pastels|6 colors,12 colors|0.12|2.65|30
+School Supplies|Office Supplies|Stapler,Hole Punch,Pen Holder,Document Folder,Presentation Folder|1 pc,2 pcs|0.2|3.20|30
+School Supplies|Paper|Copy Paper,Colored Paper,Drawing Paper,Cardstock,Note Paper|100 sheets,200 sheets|0.5|2.30|21
+Electronics|Charging Cables|USB-C Cable,Data Cable,Fast Charging Cable,Micro USB Cable,Audio Cable|1 m,2 m|0.06|4.90|30
+Electronics|Phone Accessories|Phone Stand,Car Phone Mount,Phone Case,Desk Phone Stand,Wall Charger|1 pc,2 pcs|0.12|8.75|30
+Electronics|Batteries|AA Battery,AAA Battery,Button Cell Battery,C Battery,D Battery|2 pcs,4 pcs|0.09|2.30|30
+Electronics|Home Lighting|Warm White Bulb,Cool White Bulb,Energy-Saving Bulb,LED Bulb,Decorative Bulb|1 pc,2 pcs|0.1|3.50|30
+Electronics|Computer Accessories|Wired Mouse,Earbuds,USB Adapter,Card Reader,Mouse Pad|1 pc,2 pcs|0.13|7.90|30

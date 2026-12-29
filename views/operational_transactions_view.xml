@@ -6,38 +6,60 @@
         <field name="model">sale.order</field>
         <field name="inherit_id" ref="sale.view_order_form"/>
         <field name="arch" type="xml">
-            <!-- Add line-level canonical fields to order_line list -->
             <xpath expr="//field[@name='order_line']/list/field[@name='price_tax']" position="before">
-                <field name="revenue" optional="show"/>
-                <field name="cost_amount" optional="hide"/>
-                <field name="profit" optional="show"/>
-                <field name="profit_margin" optional="show" widget="percentage"/>
+                <field name="revenue" string="Revenue" optional="hide" readonly="1"/>
+                <field name="cost_amount" string="Cost" optional="show"/>
+                <field name="profit" optional="show" readonly="1"
+                       decoration-success="profit &gt; 0" decoration-danger="profit &lt; 0"/>
+                <field name="profit_margin" string="Margin" optional="hide" widget="percentage" readonly="1"/>
+                <field name="returned_quantity" string="Returned" optional="show" column_invisible="parent.state != 'sale'"/>
                 <field name="discount_amount" optional="hide"/>
                 <field name="location_id" optional="hide"/>
             </xpath>
-
-            <!-- Dedicated Enterprise Pulse Data Context Tab -->
-            <xpath expr="//notebook" position="inside">
-                <page string="Enterprise Pulse Data Context" name="enterprise_pulse_context">
-                    <group>
-                        <group string="Canonical Features">
-                            <field name="location_id"/>
-                            <field name="order_status"/>
-                            <field name="payment_status"/>
-                            <field name="sales_channel"/>
-                            <field name="discount_amount"/>
-                            <field name="delivery_amount"/>
-                            <field name="is_anonymous"/>
-                        </group>
-                        <group string="Source Provenance &amp; Audit">
-                            <field name="source_dataset_id"/>
-                            <field name="source_record_id"/>
-                            <field name="is_active"/>
-                            <field name="create_date" readonly="1"/>
-                            <field name="write_date" readonly="1"/>
-                        </group>
+            <xpath expr="//field[@name='order_line']/form/group" position="after">
+                <group class="ep_panel ep_sales" invisible="display_type">
+                    <group string="Fulfillment">
+                        <field name="location_id"/>
+                        <field name="returned_quantity"/>
+                        <field name="discount_amount"/>
                     </group>
-                </page>
+                    <group string="Profitability">
+                        <field name="currency_id" invisible="1"/>
+                        <field name="revenue" string="Revenue" readonly="1"/>
+                        <field name="cost_amount" string="Cost"/>
+                        <field name="profit" readonly="1"/>
+                        <field name="profit_margin" widget="percentage" readonly="1"/>
+                    </group>
+                </group>
+            </xpath>
+            <xpath expr="//sheet" position="inside">
+                <group name="ep_details" class="ep_panel ep_sales">
+                    <group string="Order &amp; payment">
+                        <field name="order_status" string="Order status"/>
+                        <field name="sales_channel"/>
+                        <field name="payment_status"/>
+                        <field name="discount_amount" string="Order discount"/>
+                        <field name="is_anonymous" string="Anonymous sale"/>
+                    </group>
+                    <group string="Delivery">
+                        <field name="location_id" string="Fulfillment location"/>
+                        <field name="shipping_method"/>
+                        <field name="commitment_date" string="Promised delivery" readonly="state == 'cancel' or locked"/>
+                        <field name="effective_date" string="Actual delivery" readonly="1"/>
+                        <field name="delivery_amount" string="Shipping amount"/>
+                    </group>
+                </group>
+                <group name="enterprise_pulse_context" class="ep_panel ep_metadata">
+                    <group string="Data source">
+                        <field name="source_dataset_id"/>
+                        <field name="source_record_id"/>
+                        <field name="is_active" string="Active" widget="boolean_toggle"/>
+                    </group>
+                    <group string="Record history">
+                        <field name="create_date" string="Created" readonly="1"/>
+                        <field name="write_date" string="Last updated" readonly="1"/>
+                    </group>
+                </group>
             </xpath>
         </field>
     </record>
@@ -48,24 +70,28 @@
         <field name="model">purchase.order</field>
         <field name="inherit_id" ref="purchase.purchase_order_form"/>
         <field name="arch" type="xml">
-            <xpath expr="//notebook" position="inside">
-                <page string="Enterprise Pulse Data Context" name="enterprise_pulse_context">
-                    <group>
-                        <group string="Canonical Features">
-                            <field name="location_id"/>
-                            <field name="actual_receipt_date"/>
-                            <field name="purchase_status"/>
-                            <field name="expected_receipt_date"/>
-                        </group>
-                        <group string="Source Provenance &amp; Audit">
-                            <field name="source_dataset_id"/>
-                            <field name="source_record_id"/>
-                            <field name="is_active"/>
-                            <field name="create_date" readonly="1"/>
-                            <field name="write_date" readonly="1"/>
-                        </group>
+            <xpath expr="//sheet" position="inside">
+                <group name="ep_details" class="ep_panel ep_purchase">
+                    <group string="Purchasing">
+                        <field name="purchase_status" string="Order status"/>
+                        <field name="location_id" string="Receiving location"/>
                     </group>
-                </page>
+                    <group string="Receipt dates">
+                        <field name="expected_receipt_date" string="Expected delivery" readonly="1"/>
+                        <field name="actual_receipt_date" string="Actual receipt"/>
+                    </group>
+                </group>
+                <group name="enterprise_pulse_context" class="ep_panel ep_metadata">
+                    <group string="Data source">
+                        <field name="source_dataset_id"/>
+                        <field name="source_record_id"/>
+                        <field name="is_active" string="Active" widget="boolean_toggle"/>
+                    </group>
+                    <group string="Record history">
+                        <field name="create_date" string="Created" readonly="1"/>
+                        <field name="write_date" string="Last updated" readonly="1"/>
+                    </group>
+                </group>
             </xpath>
         </field>
     </record>
@@ -76,34 +102,39 @@
         <field name="model">stock.picking</field>
         <field name="inherit_id" ref="stock.view_picking_form"/>
         <field name="arch" type="xml">
-            <xpath expr="//notebook" position="inside">
-                <page string="Enterprise Pulse Data Context" name="enterprise_pulse_context">
-                    <group>
-                        <group string="Canonical Features">
-                            <field name="shipment_number"/>
-                            <field name="shipping_mode"/>
-                            <field name="shipping_date"/>
-                            <field name="expected_delivery_date"/>
-                            <field name="actual_delivery_date"/>
-                            <field name="days_for_shipment_scheduled"/>
-                            <field name="days_for_shipping_real"/>
-                            <field name="delivery_status"/>
-                            <field name="carrier_name"/>
-                            <field name="tracking_number"/>
-                            <field name="quantity_received"/>
-                        </group>
-                        <group string="Source Provenance &amp; Audit">
-                            <field name="source_dataset_id"/>
-                            <field name="source_record_id"/>
-                            <field name="is_active"/>
-                            <field name="create_date" readonly="1"/>
-                            <field name="write_date" readonly="1"/>
-                        </group>
+            <xpath expr="//sheet" position="inside">
+                <group name="ep_details" class="ep_panel ep_shipping">
+                    <group string="Shipment &amp; tracking">
+                        <field name="shipment_number"/>
+                        <field name="shipping_mode"/>
+                        <field name="carrier_name"/>
+                        <field name="tracking_number"/>
+                        <field name="delivery_status"/>
+                        <field name="purchase_id" string="Purchase order" invisible="not purchase_id"/>
+                        <field name="quantity_received" string="Received quantity" invisible="not purchase_id and not quantity_received"/>
                     </group>
-                    <group string="Delivery Notes">
-                        <field name="delivery_notes" nolabel="1"/>
+                    <group string="Delivery timeline">
+                        <field name="shipping_date"/>
+                        <field name="expected_delivery_date"/>
+                        <field name="actual_delivery_date"/>
+                        <field name="days_for_shipment_scheduled" string="Planned days"/>
+                        <field name="days_for_shipping_real" string="Actual days"/>
                     </group>
-                </page>
+                </group>
+                <group string="Delivery notes" class="ep_notes">
+                    <field name="delivery_notes" nolabel="1" colspan="2"/>
+                </group>
+                <group name="enterprise_pulse_context" class="ep_panel ep_metadata">
+                    <group string="Data source">
+                        <field name="source_dataset_id"/>
+                        <field name="source_record_id"/>
+                        <field name="is_active" string="Active" widget="boolean_toggle"/>
+                    </group>
+                    <group string="Record history">
+                        <field name="create_date" string="Created" readonly="1"/>
+                        <field name="write_date" string="Last updated" readonly="1"/>
+                    </group>
+                </group>
             </xpath>
         </field>
     </record>
@@ -115,22 +146,26 @@
         <field name="inherit_id" ref="stock.view_move_form"/>
         <field name="arch" type="xml">
             <xpath expr="//sheet" position="inside">
-                <notebook>
-                    <page string="Enterprise Pulse Data Context" name="enterprise_pulse_context">
-                        <group>
-                            <group string="Canonical Features">
-                                <field name="movement_type"/>
-                            </group>
-                            <group string="Source Provenance &amp; Audit">
-                                <field name="source_dataset_id"/>
-                                <field name="source_record_id"/>
-                                <field name="is_active"/>
-                                <field name="create_date" readonly="1"/>
-                                <field name="write_date" readonly="1"/>
-                            </group>
-                        </group>
-                    </page>
-                </notebook>
+                <group name="ep_details" class="ep_panel ep_inventory">
+                    <group string="Movement">
+                        <field name="movement_type"/>
+                        <field name="reference" string="Reference" readonly="1"/>
+                    </group>
+                    <group string="Notes">
+                        <field name="movement_notes" nolabel="1" colspan="2" placeholder="Reason for this movement…"/>
+                    </group>
+                </group>
+                <group name="enterprise_pulse_context" class="ep_panel ep_metadata">
+                    <group string="Data source">
+                        <field name="source_dataset_id"/>
+                        <field name="source_record_id"/>
+                        <field name="is_active" string="Active" widget="boolean_toggle"/>
+                    </group>
+                    <group string="Record history">
+                        <field name="create_date" string="Created" readonly="1"/>
+                        <field name="write_date" string="Last updated" readonly="1"/>
+                    </group>
+                </group>
             </xpath>
         </field>
     </record>
@@ -158,8 +193,9 @@
         <field name="model">product.supplier.info</field>
         <field name="arch" type="xml">
             <form string="Product Supplier Information">
-                <sheet>
-                    <group>
+                <sheet class="ep_form ep_purchase">
+                    <h2 class="ep_heading">Product Supplier Information</h2>
+                    <group class="ep_panel">
                         <group string="Core Supplier Relation">
                             <field name="product_id"/>
                             <field name="supplier_id"/>
@@ -176,17 +212,17 @@
                             <field name="valid_to"/>
                         </group>
                     </group>
-                    <notebook>
-                        <page string="Enterprise Pulse Data Context" name="enterprise_pulse_context">
-                            <group>
-                                <field name="source_dataset_id"/>
-                                <field name="source_record_id"/>
-                                <field name="is_active"/>
-                                <field name="create_date" readonly="1"/>
-                                <field name="write_date" readonly="1"/>
-                            </group>
-                        </page>
-                    </notebook>
+                    <group name="enterprise_pulse_context" class="ep_panel ep_metadata">
+                        <group string="Data source">
+                            <field name="source_dataset_id"/>
+                            <field name="source_record_id"/>
+                            <field name="is_active" string="Active" widget="boolean_toggle"/>
+                        </group>
+                        <group string="Record history">
+                            <field name="create_date" string="Created" readonly="1"/>
+                            <field name="write_date" string="Last updated" readonly="1"/>
+                        </group>
+                    </group>
                 </sheet>
             </form>
         </field>

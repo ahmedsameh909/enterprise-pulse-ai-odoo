@@ -1,0 +1,129 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_enterprise_store_list" model="ir.ui.view">
+        <field name="name">enterprise.store.list</field>
+        <field name="model">enterprise.store</field>
+        <field name="arch" type="xml">
+            <list string="Stores" decoration-muted="not is_active">
+                <field name="name" decoration-bf="1"/>
+                <field name="region"/>
+                <field name="city"/>
+                <field name="state_id"/>
+                <field name="store_type"/>
+                <field name="location_id" optional="show"/>
+                <field name="company_id" groups="base.group_multi_company"/>
+                <field name="is_active" widget="boolean_toggle"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_enterprise_store_form" model="ir.ui.view">
+        <field name="name">enterprise.store.form</field>
+        <field name="model">enterprise.store</field>
+        <field name="arch" type="xml">
+            <form string="Store">
+                <sheet class="ep_form ep_series">
+                    <div class="oe_title">
+                        <label for="name" string="Store"/>
+                        <h1><field name="name" placeholder="Store name"/></h1>
+                    </div>
+                    <group class="ep_panel">
+                        <group string="Store details">
+                            <field name="company_id"/>
+                            <field name="store_type"/>
+                            <field name="location_id" options="{'no_quick_create': True}"/>
+                        </group>
+                        <group string="Location">
+                            <field name="region"/>
+                            <field name="state_id"/>
+                            <field name="city"/>
+                        </group>
+                    </group>
+                    <separator string="Daily sales by product family"/>
+                    <field name="daily_sale_ids" context="{'default_company_id': company_id}">
+                        <list>
+                            <field name="date" string="Date"/>
+                            <field name="product_family_id"/>
+                            <field name="sales" string="Sales"/>
+                            <field name="onpromotion" string="Promotions" width="110px"/>
+                            <field name="holiday_flag" string="Holiday"/>
+                        </list>
+                    </field>
+                    <group name="enterprise_pulse_context" class="ep_panel ep_metadata">
+                        <group string="Data source">
+                            <field name="source_dataset_id"/>
+                            <field name="source_record_id"/>
+                            <field name="is_active" string="Active" widget="boolean_toggle"/>
+                        </group>
+                        <group string="Record history">
+                            <field name="create_date" string="Created" readonly="1"/>
+                            <field name="write_date" string="Last updated" readonly="1"/>
+                        </group>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_enterprise_store" model="ir.actions.act_window">
+        <field name="name">Stores</field>
+        <field name="res_model">enterprise.store</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <record id="view_enterprise_product_family_list" model="ir.ui.view">
+        <field name="name">enterprise.product.family.list</field>
+        <field name="model">enterprise.product.family</field>
+        <field name="arch" type="xml">
+            <list string="Product Families" decoration-muted="not is_active">
+                <field name="name" decoration-bf="1"/>
+                <field name="description"/>
+                <field name="source_dataset_id" optional="hide"/>
+                <field name="is_active" widget="boolean_toggle"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_enterprise_product_family_form" model="ir.ui.view">
+        <field name="name">enterprise.product.family.form</field>
+        <field name="model">enterprise.product.family</field>
+        <field name="arch" type="xml">
+            <form string="Product Family">
+                <sheet class="ep_form ep_series">
+                    <div class="oe_title">
+                        <label for="name" string="Product family"/>
+                        <h1><field name="name" placeholder="Family name"/></h1>
+                    </div>
+                    <field name="description" placeholder="Describe the products in this family…"/>
+                    <separator string="Daily sales by store"/>
+                    <field name="daily_sale_ids">
+                        <list>
+                            <field name="date" string="Date"/>
+                            <field name="store_id"/>
+                            <field name="sales" string="Sales"/>
+                            <field name="onpromotion" string="Promotions" width="110px"/>
+                            <field name="holiday_flag" string="Holiday"/>
+                        </list>
+                    </field>
+                    <group name="enterprise_pulse_context" class="ep_panel ep_metadata">
+                        <group string="Data source">
+                            <field name="source_dataset_id"/>
+                            <field name="source_record_id"/>
+                            <field name="is_active" string="Active" widget="boolean_toggle"/>
+                        </group>
+                        <group string="Record history">
+                            <field name="create_date" string="Created" readonly="1"/>
+                            <field name="write_date" string="Last updated" readonly="1"/>
+                        </group>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_enterprise_product_family" model="ir.actions.act_window">
+        <field name="name">Product Families</field>
+        <field name="res_model">enterprise.product.family</field>
+        <field name="view_mode">list,form</field>
+    </record>
+</odoo>

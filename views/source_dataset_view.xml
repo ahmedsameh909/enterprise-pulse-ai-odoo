@@ -8,6 +8,7 @@
             <list string="Source Datasets">
                 <field name="name"/>
                 <field name="source_provider"/>
+                <field name="source_type"/>
                 <field name="time_grain"/>
                 <field name="file_format"/>
                 <field name="record_count"/>
@@ -30,19 +31,21 @@
                 <header>
                     <field name="status" widget="statusbar" statusbar_visible="registered,ingested,profiled,mapped"/>
                 </header>
-                <sheet>
+                <sheet class="ep_form ep_data">
                     <div class="oe_title">
                         <label for="name" class="oe_edit_only"/>
                         <h1><field name="name" placeholder="e.g. DataCo, Online Retail II, Rossmann, M5"/></h1>
                     </div>
-                    <group>
-                        <group string="Provenance">
+                    <group class="ep_panel">
+                        <group string="Source &amp; file">
+                            <field name="source_type" placeholder="ERP, survey, public dataset…"/>
                             <field name="source_provider"/>
+                            <field name="file_path" placeholder="Original file path"/>
                             <field name="source_url" widget="url"/>
-                            <field name="license"/>
+                            <field name="license" string="License"/>
                             <field name="file_format"/>
                         </group>
-                        <group string="Temporal Coverage &amp; Grain">
+                        <group string="Coverage &amp; frequency">
                             <field name="time_grain"/>
                             <field name="time_start"/>
                             <field name="time_end"/>
@@ -87,13 +90,11 @@
                                 </list>
                             </field>
                         </page>
-                        <page string="Enterprise Pulse Data Context" name="enterprise_pulse_context">
-                            <group>
-                                <field name="create_date" string="Created At" readonly="1"/>
-                                <field name="write_date" string="Updated At" readonly="1"/>
-                            </group>
-                        </page>
                     </notebook>
+                    <group name="enterprise_pulse_context" class="ep_panel ep_metadata" string="Record history" col="4">
+                        <field name="create_date" string="Created At" readonly="1"/>
+                        <field name="write_date" string="Updated At" readonly="1"/>
+                    </group>
                 </sheet>
             </form>
         </field>
@@ -130,14 +131,15 @@
         <field name="model">source.field.mapping</field>
         <field name="arch" type="xml">
             <form string="Field Mapping">
-                <sheet>
-                    <group>
-                        <group string="Source Specification">
+                <sheet class="ep_form ep_data">
+                    <h2 class="ep_heading">Field Mapping</h2>
+                    <group class="ep_panel">
+                        <group string="Source column">
                             <field name="dataset_id"/>
                             <field name="source_column_name"/>
                             <field name="source_data_type"/>
                         </group>
-                        <group string="Canonical Target">
+                        <group string="Target field">
                             <field name="canonical_table"/>
                             <field name="canonical_field"/>
                             <field name="canonical_data_type"/>
@@ -150,14 +152,10 @@
                     <group string="Transformation Rule">
                         <field name="transformation_rule" nolabel="1"/>
                     </group>
-                    <notebook>
-                        <page string="Enterprise Pulse Data Context" name="enterprise_pulse_context">
-                            <group>
-                                <field name="create_date" string="Created At" readonly="1"/>
-                                <field name="write_date" string="Updated At" readonly="1"/>
-                            </group>
-                        </page>
-                    </notebook>
+                    <group name="enterprise_pulse_context" class="ep_panel ep_metadata" string="Record history" col="4">
+                        <field name="create_date" string="Created At" readonly="1"/>
+                        <field name="write_date" string="Updated At" readonly="1"/>
+                    </group>
                 </sheet>
             </form>
         </field>
@@ -197,15 +195,16 @@
         <field name="model">data.quality.flag</field>
         <field name="arch" type="xml">
             <form string="Data Quality Flag">
-                <sheet>
-                    <group>
+                <sheet class="ep_form ep_data">
+                    <h2 class="ep_heading">Data Quality Flag</h2>
+                    <group class="ep_panel">
                         <group string="Issue Detection">
                             <field name="dataset_id"/>
                             <field name="detected_at"/>
                             <field name="issue_type"/>
                             <field name="severity"/>
                         </group>
-                        <group string="Canonical Target &amp; Record">
+                        <group string="Target field &amp; Record">
                             <field name="canonical_table"/>
                             <field name="canonical_field"/>
                             <field name="source_record_id"/>
@@ -218,14 +217,10 @@
                     <group string="Resolution Notes">
                         <field name="resolution_notes" nolabel="1"/>
                     </group>
-                    <notebook>
-                        <page string="Enterprise Pulse Data Context" name="enterprise_pulse_context">
-                            <group>
-                                <field name="create_date" string="Created At" readonly="1"/>
-                                <field name="write_date" string="Updated At" readonly="1"/>
-                            </group>
-                        </page>
-                    </notebook>
+                    <group name="enterprise_pulse_context" class="ep_panel ep_metadata" string="Record history" col="4">
+                        <field name="create_date" string="Created At" readonly="1"/>
+                        <field name="write_date" string="Updated At" readonly="1"/>
+                    </group>
                 </sheet>
             </form>
         </field>

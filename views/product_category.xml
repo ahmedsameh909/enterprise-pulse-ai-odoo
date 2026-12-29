@@ -6,24 +6,27 @@
         <field name="inherit_id" ref="product.product_category_form_view"/>
         <field name="arch" type="xml">
             <xpath expr="//sheet" position="inside">
-                <notebook>
-                    <page string="Enterprise Pulse Data Context" name="enterprise_pulse_context">
-                        <group>
-                            <group string="Canonical Features">
-                                <field name="company_id"/>
-                                <field name="level"/>
-                                <field name="source_category_code"/>
-                            </group>
-                            <group string="Source Provenance &amp; Audit">
-                                <field name="source_dataset_id"/>
-                                <field name="source_record_id"/>
-                                <field name="is_active"/>
-                                <field name="create_date" readonly="1"/>
-                                <field name="write_date" readonly="1"/>
-                            </group>
-                        </group>
-                    </page>
-                </notebook>
+                <group name="ep_details" class="ep_panel ep_core">
+                    <group string="Category details">
+                        <field name="company_id"/>
+                        <field name="level" string="Hierarchy level"/>
+                        <field name="source_category_code"/>
+                    </group>
+                    <group string="Description">
+                        <field name="description" nolabel="1" colspan="2" placeholder="Which products belong here?"/>
+                    </group>
+                </group>
+                <group name="enterprise_pulse_context" class="ep_panel ep_metadata">
+                    <group string="Data source">
+                        <field name="source_dataset_id"/>
+                        <field name="source_record_id"/>
+                        <field name="is_active" string="Active" widget="boolean_toggle"/>
+                    </group>
+                    <group string="Record history">
+                        <field name="create_date" string="Created" readonly="1"/>
+                        <field name="write_date" string="Last updated" readonly="1"/>
+                    </group>
+                </group>
             </xpath>
         </field>
     </record>

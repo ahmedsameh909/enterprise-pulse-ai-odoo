@@ -6,25 +6,29 @@
         <field name="model">product.template</field>
         <field name="inherit_id" ref="product.product_template_only_form_view"/>
         <field name="arch" type="xml">
-            <xpath expr="//notebook" position="inside">
-                <page string="Enterprise Pulse Data Context" name="enterprise_pulse_context">
-                    <group>
-                        <group string="Canonical Features">
-                            <field name="department_id"/>
-                            <field name="source_product_code"/>
-                            <field name="shelf_life_days"/>
-                            <field name="unit_cost"/>
-                            <field name="unit_price"/>
-                        </group>
-                        <group string="Source Provenance &amp; Audit">
-                            <field name="source_dataset_id"/>
-                            <field name="source_record_id"/>
-                            <field name="is_active"/>
-                            <field name="create_date" readonly="1"/>
-                            <field name="write_date" readonly="1"/>
-                        </group>
+            <xpath expr="//sheet" position="inside">
+                <group name="ep_details" class="ep_panel ep_core">
+                    <group string="Product details">
+                        <field name="department_id"/>
+                        <field name="source_product_code"/>
+                        <field name="shelf_life_days"/>
                     </group>
-                </page>
+                    <group string="Pricing">
+                        <field name="unit_price" string="Unit price"/>
+                        <field name="unit_cost" string="Cost price"/>
+                    </group>
+                </group>
+                <group name="enterprise_pulse_context" class="ep_panel ep_metadata">
+                    <group string="Data source">
+                        <field name="source_dataset_id"/>
+                        <field name="source_record_id"/>
+                        <field name="is_active" string="Active" widget="boolean_toggle"/>
+                    </group>
+                    <group string="Record history">
+                        <field name="create_date" string="Created" readonly="1"/>
+                        <field name="write_date" string="Last updated" readonly="1"/>
+                    </group>
+                </group>
             </xpath>
         </field>
     </record>
@@ -35,25 +39,29 @@
         <field name="model">product.product</field>
         <field name="inherit_id" ref="product.product_normal_form_view"/>
         <field name="arch" type="xml">
-            <xpath expr="//notebook" position="inside">
-                <page string="Enterprise Pulse Data Context" name="enterprise_pulse_context">
-                    <group>
-                        <group string="Canonical Features">
-                            <field name="department_id"/>
-                            <field name="source_product_code"/>
-                            <field name="shelf_life_days"/>
-                            <field name="unit_cost"/>
-                            <field name="unit_price"/>
-                        </group>
-                        <group string="Source Provenance &amp; Audit">
-                            <field name="source_dataset_id"/>
-                            <field name="source_record_id"/>
-                            <field name="is_active"/>
-                            <field name="create_date" readonly="1"/>
-                            <field name="write_date" readonly="1"/>
-                        </group>
+            <xpath expr="//sheet" position="inside">
+                <group name="ep_details" class="ep_panel ep_core">
+                    <group string="Product details">
+                        <field name="department_id"/>
+                        <field name="source_product_code"/>
+                        <field name="shelf_life_days"/>
                     </group>
-                </page>
+                    <group string="Pricing">
+                        <field name="unit_price" string="Unit price"/>
+                        <field name="unit_cost" string="Cost price"/>
+                    </group>
+                </group>
+                <group name="enterprise_pulse_context" class="ep_panel ep_metadata">
+                    <group string="Data source">
+                        <field name="source_dataset_id"/>
+                        <field name="source_record_id"/>
+                        <field name="is_active" string="Active" widget="boolean_toggle"/>
+                    </group>
+                    <group string="Record history">
+                        <field name="create_date" string="Created" readonly="1"/>
+                        <field name="write_date" string="Last updated" readonly="1"/>
+                    </group>
+                </group>
             </xpath>
         </field>
     </record>

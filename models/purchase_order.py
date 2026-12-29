@@ -35,5 +35,4 @@ class PurchaseOrder(models.Model):
     @api.depends('state')
     def _compute_purchase_status(self):
         for po in self:
-            if not po.purchase_status and po.state:
-                po.purchase_status = po.state
+            po.purchase_status = po.state

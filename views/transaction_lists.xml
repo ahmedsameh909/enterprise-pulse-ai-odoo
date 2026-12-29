@@ -1,0 +1,214 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Reuse native business records, record rules and order forms. -->
+    <record id="view_ep_customers" model="ir.ui.view">
+        <field name="name">res.partner.list.enterprisepulse.customers</field>
+        <field name="model">res.partner</field>
+        <field name="priority">100</field>
+        <field name="arch" type="xml">
+            <list string="Customers">
+                <field name="name" decoration-bf="1"/>
+                <field name="email"/>
+                <field name="phone"/>
+                <field name="customer_segment" string="Customer segment"/>
+                <field name="segment" optional="hide"/>
+                <field name="customer_type" optional="hide"/>
+                <field name="create_date" string="Created" optional="show"/>
+            </list>
+        </field>
+    </record>
+    <record id="action_ep_customers" model="ir.actions.act_window">
+        <field name="name">Customers</field>
+        <field name="view_id" ref="view_ep_customers"/>
+        <field name="res_model">res.partner</field>
+        <field name="view_mode">list,form</field>
+        <field name="domain">['|','|','|','|', ('customer_rank','&gt;',0), ('customer_type','!=',False), ('customer_segment','!=',False), ('segment','!=',False), ('sale_order_ids','!=',False)]</field>
+        <field name="context">{'res_partner_search_mode': 'customer', 'default_customer_rank': 1}</field>
+    </record>
+    <record id="view_ep_suppliers" model="ir.ui.view">
+        <field name="name">res.partner.list.enterprisepulse.suppliers</field>
+        <field name="model">res.partner</field>
+        <field name="priority">100</field>
+        <field name="arch" type="xml">
+            <list string="Suppliers">
+                <field name="name" decoration-bf="1"/>
+                <field name="contact_person" string="Contact person"/>
+                <field name="email"/>
+                <field name="phone"/>
+                <field name="country_id"/>
+                <field name="supplier_type" optional="hide"/>
+                <field name="is_active" string="Active" readonly="1"/>
+            </list>
+        </field>
+    </record>
+    <record id="action_ep_suppliers" model="ir.actions.act_window">
+        <field name="name">Suppliers</field>
+        <field name="view_id" ref="view_ep_suppliers"/>
+        <field name="res_model">res.partner</field>
+        <field name="view_mode">list,form</field>
+        <field name="domain">['|','|','|', ('supplier_rank','&gt;',0), ('supplier_type','!=',False), ('contact_person','!=',False), ('purchase_line_ids','!=',False)]</field>
+        <field name="context">{'res_partner_search_mode': 'supplier', 'default_supplier_rank': 1}</field>
+    </record>
+
+    <record id="view_ep_sale_items" model="ir.ui.view">
+        <field name="name">sale.order.line.list.enterprisepulse</field>
+        <field name="model">sale.order.line</field>
+        <field name="priority">100</field>
+        <field name="arch" type="xml">
+            <list string="Sales Order Items" create="0" edit="0" delete="0">
+                <field name="currency_id" column_invisible="1"/>
+                <field name="order_id" decoration-bf="1"/>
+                <field name="product_id"/>
+                <field name="order_partner_id" string="Customer" optional="hide"/>
+                <field name="product_uom_qty" string="Quantity"/>
+                <field name="product_uom" string="Unit" groups="uom.group_uom" optional="hide"/>
+                <field name="price_unit" string="Unit price"/>
+                <field name="discount" string="Discount %"/>
+                <field name="revenue" string="Revenue"/>
+                <field name="cost_amount" string="Cost"/>
+                <field name="profit" decoration-success="profit &gt; 0" decoration-danger="profit &lt; 0"/>
+                <field name="profit_margin" widget="percentage" optional="hide"/>
+                <field name="returned_quantity" string="Returned" decoration-warning="returned_quantity &gt; 0"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_ep_sale_item_form" model="ir.ui.view">
+        <field name="name">sale.order.line.form.enterprisepulse</field>
+        <field name="model">sale.order.line</field>
+        <field name="inherit_id" ref="sale.sale_order_line_view_form_readonly"/>
+        <field name="arch" type="xml">
+            <xpath expr="//sheet/group" position="after">
+                <group class="ep_panel ep_sales" invisible="display_type">
+                    <group string="Fulfillment">
+                        <field name="location_id"/>
+                        <field name="returned_quantity"/>
+                        <field name="discount_amount"/>
+                    </group>
+                    <group string="Profitability">
+                        <field name="revenue" string="Revenue"/>
+                        <field name="cost_amount" string="Cost"/>
+                        <field name="profit"/>
+                        <field name="profit_margin" widget="percentage"/>
+                    </group>
+                </group>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="action_ep_sale_items" model="ir.actions.act_window">
+        <field name="name">Sales Order Items</field>
+        <field name="res_model">sale.order.line</field>
+        <field name="view_mode">list,form</field>
+        <field name="view_id" ref="view_ep_sale_items"/>
+        <field name="domain">[('display_type','=',False), ('product_id','!=',False)]</field>
+    </record>
+
+    <record id="view_ep_purchase_items" model="ir.ui.view">
+        <field name="name">purchase.order.line.list.enterprisepulse</field>
+        <field name="model">purchase.order.line</field>
+        <field name="priority">100</field>
+        <field name="arch" type="xml">
+            <list string="Purchase Order Items" create="0" edit="0" delete="0">
+                <field name="currency_id" column_invisible="1"/>
+                <field name="order_id" decoration-bf="1"/>
+                <field name="partner_id" string="Supplier"/>
+                <field name="product_id"/>
+                <field name="product_qty" string="Quantity"/>
+                <field name="product_uom" string="Unit" groups="uom.group_uom" optional="hide"/>
+                <field name="price_unit" string="Unit cost"/>
+                <field name="price_subtotal" string="Total cost" widget="monetary"/>
+                <field name="qty_received" string="Received"/>
+                <field name="date_planned" string="Expected delivery" optional="hide"/>
+            </list>
+        </field>
+    </record>
+    <record id="action_ep_purchase_items" model="ir.actions.act_window">
+        <field name="name">Purchase Order Items</field>
+        <field name="res_model">purchase.order.line</field>
+        <field name="view_mode">list,form</field>
+        <field name="view_id" ref="view_ep_purchase_items"/>
+        <field name="domain">[('display_type','=',False), ('product_id','!=',False)]</field>
+    </record>
+
+    <record id="view_ep_purchase_item_form" model="ir.ui.view">
+        <field name="name">purchase.order.line.form.enterprisepulse</field>
+        <field name="model">purchase.order.line</field>
+        <field name="priority">100</field>
+        <field name="arch" type="xml">
+            <form string="Purchase Order Item" create="0" edit="0" delete="0">
+                <sheet class="ep_form ep_purchase">
+                    <div class="oe_title">
+                        <label for="product_id" string="Purchase order item"/>
+                        <h1><field name="product_id"/></h1>
+                    </div>
+                    <group class="ep_panel">
+                        <group string="Order &amp; receipt">
+                            <field name="order_id"/>
+                            <field name="partner_id" string="Supplier"/>
+                            <field name="date_planned" string="Expected delivery"/>
+                            <field name="qty_received" string="Received"/>
+                            <field name="qty_invoiced" string="Billed"/>
+                        </group>
+                        <group string="Quantity &amp; cost">
+                            <field name="currency_id" invisible="1"/>
+                            <field name="product_qty" string="Quantity"/>
+                            <field name="product_uom" groups="uom.group_uom"/>
+                            <field name="price_unit" string="Unit cost"/>
+                            <field name="discount" string="Discount %"/>
+                            <field name="price_subtotal" string="Total cost" widget="monetary"/>
+                        </group>
+                    </group>
+                    <group name="enterprise_pulse_context" class="ep_panel ep_metadata">
+                        <group string="Data source">
+                            <field name="source_dataset_id"/>
+                            <field name="source_record_id"/>
+                        </group>
+                        <group string="Record history">
+                            <field name="create_date" string="Created"/>
+                            <field name="write_date" string="Last updated"/>
+                        </group>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+    <record id="action_ep_purchase_items_form" model="ir.actions.act_window.view">
+        <field name="act_window_id" ref="action_ep_purchase_items"/>
+        <field name="view_mode">form</field>
+        <field name="view_id" ref="view_ep_purchase_item_form"/>
+        <field name="sequence">2</field>
+    </record>
+    <record id="action_ep_purchase_items_list" model="ir.actions.act_window.view">
+        <field name="act_window_id" ref="action_ep_purchase_items"/>
+        <field name="view_mode">list</field>
+        <field name="view_id" ref="view_ep_purchase_items"/>
+        <field name="sequence">1</field>
+    </record>
+
+    <record id="view_ep_supplier_deliveries" model="ir.ui.view">
+        <field name="name">stock.picking.list.enterprisepulse.receipts</field>
+        <field name="model">stock.picking</field>
+        <field name="priority">100</field>
+        <field name="arch" type="xml">
+            <list string="Supplier Deliveries" create="0" default_order="scheduled_date desc">
+                <field name="name" string="Receipt" decoration-bf="1"/>
+                <field name="purchase_id" string="Purchase order"/>
+                <field name="partner_id" string="Supplier"/>
+                <field name="scheduled_date"/>
+                <field name="date_done" string="Received on"/>
+                <field name="quantity_received" string="Received"/>
+                <field name="state" widget="badge" decoration-success="state == 'done'"
+                       decoration-info="state == 'assigned'" decoration-muted="state == 'cancel'"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="action_ep_supplier_deliveries" model="ir.actions.act_window">
+        <field name="name">Supplier Deliveries</field>
+        <field name="res_model">stock.picking</field>
+        <field name="view_id" ref="view_ep_supplier_deliveries"/>
+        <field name="view_mode">list,form</field>
+        <field name="domain">[('location_id.usage','=','supplier'), ('move_ids.purchase_line_id','!=',False)]</field>
+    </record>
+</odoo>

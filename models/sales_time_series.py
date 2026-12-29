@@ -17,6 +17,7 @@ class SalesTimeSeries(models.Model):
     category_id = fields.Many2one('product.category', string='Category')
     date = fields.Date(string='Observation Date', required=True)
     units_sold = fields.Float(string='Actual Units Sold')
+    sales_amount = fields.Float(string='Sales Amount')
     revenue = fields.Float(string='Actual Revenue')
     price = fields.Float(string='Selling Price')
     promotion_indicator = fields.Boolean(string='Promotion Indicator')

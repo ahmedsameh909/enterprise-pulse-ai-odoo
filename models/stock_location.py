@@ -5,7 +5,8 @@ class StockLocation(models.Model):
     _inherit = 'stock.location'
     _description = 'Enterprise Pulse: Stock Location Extension'
 
-    location_type = fields.Char(string='Location Type')
+    location_type = fields.Char(string='Business Location Type')
+    address = fields.Char(string='Street Address')
     market = fields.Char(string='Commercial Market')
     region = fields.Char(string='Region')
     country_id = fields.Many2one('res.country', string='Country')

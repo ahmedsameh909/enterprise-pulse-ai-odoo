@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+        <record id="market_demo_job" model="enterprise.market.job">
+            <field name="stage">idle</field>
+        </record>
+    </data>
+    <record id="view_ep_market_demo" model="ir.ui.view">
+        <field name="name">enterprise.market.demo.form</field>
+        <field name="model">enterprise.market.demo</field>
+        <field name="arch" type="xml">
+            <form string="Load Demo Market Data">
+                <field name="state" invisible="1"/>
+                <group>
+                    <field name="database"/>
+                    <field name="company_id" options="{'no_open': True}"/>
+                </group>
+                <div class="alert alert-info mb-3" role="status">
+                    <field name="message" nolabel="1" class="mb-0 w-100"/>
+                </div>
+                <div invisible="state != 'ready'">
+                    <p><b>Training databases only.</b> This adds 6,000 products, 10,000 loyalty customers and
+                        408,000 sales orders across three years, including purchases, returns and inventory.</p>
+                    <p>Allow several GB of free disk space and keep a backup. The import changes stock valuation
+                        and reporting totals. Prices are illustrative amounts in the company currency.</p>
+                    <group>
+                        <field name="confirmation" placeholder="Database name" autocomplete="off"
+                               required="state == 'ready'"/>
+                    </group>
+                </div>
+                <footer>
+                    <button name="action_load" type="object" string="Load Demo Market Data"
+                            class="btn-primary" invisible="state != 'ready'"/>
+                    <button name="action_refresh" type="object" string="Refresh status"
+                            class="btn-primary" invisible="state != 'running'"/>
+                    <button special="cancel" string="Close" class="btn-secondary"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+    <record id="action_market_demo" model="ir.actions.act_window">
+        <field name="name">Load Demo Market Data</field>
+        <field name="res_model">enterprise.market.demo</field>
+        <field name="view_mode">form</field>
+        <field name="view_id" ref="view_ep_market_demo"/>
+        <field name="target">new</field>
+        <field name="groups_id" eval="[(4, ref('base.group_system'))]"/>
+    </record>
+    <menuitem id="menu_market_demo" name="Load Demo Market Data" parent="menu_enterprisepulse_data_integration"
+              action="action_market_demo" groups="base.group_system" sequence="40"/>
+</odoo>

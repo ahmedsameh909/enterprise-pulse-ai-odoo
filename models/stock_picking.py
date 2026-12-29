@@ -1,4 +1,4 @@
-from odoo import fields, models
+from odoo import api, fields, models
 
 
 class StockPicking(models.Model):
@@ -29,7 +29,10 @@ class StockPicking(models.Model):
     ], string='Delivery Status')
     carrier_name = fields.Char(string='Carrier Name')
     tracking_number = fields.Char(string='Tracking Number')
-    quantity_received = fields.Float(string='Quantity Received')
+    quantity_received = fields.Float(
+        string='Quantity Received', compute='_compute_quantity_received', store=True, readonly=False,
+        help='Total completed quantities on this receipt, in the units used by its stock moves.',
+    )
     delivery_notes = fields.Text(string='Delivery Notes')
 
     # --- Inline mixin fields ---
@@ -38,3 +41,11 @@ class StockPicking(models.Model):
         'source.dataset', string='Source Dataset', ondelete='set null'
     )
     is_active = fields.Boolean(string='EP Is Active', default=True)
+
+    @api.depends('move_ids.quantity', 'move_ids.state', 'move_ids.location_id.usage')
+    def _compute_quantity_received(self):
+        for picking in self:
+            picking.quantity_received = sum(
+                move.quantity for move in picking.move_ids
+                if move.state == 'done' and move.location_id.usage == 'supplier'
+            )

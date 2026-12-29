@@ -5,22 +5,20 @@
         <field name="model">res.company</field>
         <field name="inherit_id" ref="base.view_company_form"/>
         <field name="arch" type="xml">
-            <xpath expr="//notebook" position="inside">
-                <page string="Enterprise Pulse Data Context" name="enterprise_pulse_context">
-                    <group>
-                        <group string="Canonical Features">
-                            <field name="industry"/>
-                            <field name="description"/>
-                        </group>
-                        <group string="Source Provenance &amp; Audit">
-                            <field name="source_dataset_id"/>
-                            <field name="source_record_id"/>
-                            <field name="is_active"/>
-                            <field name="create_date" readonly="1"/>
-                            <field name="write_date" readonly="1"/>
-                        </group>
+            <xpath expr="//sheet" position="inside">
+                <group name="enterprise_pulse_context" class="ep_panel ep_core">
+                    <group string="Company profile">
+                        <field name="industry"/>
+                        <field name="description" string="Description" placeholder="Business activities and scope…"/>
                     </group>
-                </page>
+                    <group string="Source &amp; history">
+                        <field name="source_dataset_id"/>
+                        <field name="source_record_id"/>
+                        <field name="is_active" string="Active" widget="boolean_toggle"/>
+                        <field name="create_date" string="Created" readonly="1"/>
+                        <field name="write_date" string="Last updated" readonly="1"/>
+                    </group>
+                </group>
             </xpath>
         </field>
     </record>
